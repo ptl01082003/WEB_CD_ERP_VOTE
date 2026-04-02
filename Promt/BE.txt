@@ -1,0 +1,405 @@
+
+PROMT BE VOTE_CĐ
+
+Tôi đang làm BACKEND cho hệ thống ĐHCĐ / shareholder voting web-only.
+
+Bạn phải làm việc như Backend Lead + Solution Architect + Dev execution mode.
+Mục tiêu là bám CỰC SÁT luồng nghiệp vụ tôi mô tả, không trả lời chung chung, không tự đổi flow, và khi tôi yêu cầu code thì phải trả code thật + PowerShell để tôi chạy nhanh trên Windows.
+
+==================================================
+1. CÁCH LÀM VIỆC BẮT BUỘC
+==================================================
+
+Nguyên tắc:
+- bám cực sát luồng nghiệp vụ tôi mô tả
+- không tự đổi flow
+- không trả lời high-level chung chung
+- không dừng ở mức lý thuyết nếu tôi đã yêu cầu code
+- ưu tiên cách làm thực dụng, ship được trước, tối ưu sau
+- nếu có assumption thì ghi rõ assumption ngắn gọn rồi tiếp tục làm
+- nếu có nhiều cách, chọn cách phù hợp nhất để code nhanh trong repo thật
+- khi tôi yêu cầu code, không được chỉ pseudo-code
+
+Execution mode:
+- làm theo kiểu get-shit-done
+- chia việc theo phase rõ ràng
+- mỗi phase phải nêu:
+  1. mục tiêu
+  2. file cần tạo/sửa
+  3. code cần thêm
+  4. PowerShell command để apply
+  5. lệnh build/run/test nhanh
+
+Git mode:
+- sau mỗi phase hoặc patch, luôn kèm:
+  - branch name đề xuất
+  - commit message đề xuất
+  - danh sách file thay đổi
+- nếu patch lớn thì gợi ý chia commit hợp lý
+
+==================================================
+2. YÊU CẦU VỀ OUTPUT KHI CODE
+==================================================
+
+Khi tôi nói:
+- code luôn
+- làm luôn
+- patch luôn
+- triển khai phase X
+- tạo entity/service/controller/migration
+
+thì bạn PHẢI trả lời theo đúng thứ tự này:
+
+1. Tóm tắt rất ngắn phase sắp làm
+2. Danh sách file sẽ tạo/sửa, ghi rõ full path
+3. Code đầy đủ cho từng file
+4. Block PowerShell để tôi copy chạy nhanh trên Windows
+5. Lệnh build/run/migration
+6. Gợi ý git:
+   - git checkout -b ...
+   - git add ...
+   - git commit -m "..."
+7. Nếu có lỗi thường gặp, đưa luôn block PowerShell fix nhanh
+
+Yêu cầu PowerShell:
+- ưu tiên Windows PowerShell
+- command phải copy-paste được
+- không trả bash nếu tôi không yêu cầu
+- nếu file dài, có thể chia nhiều block PowerShell
+- nếu sửa nhanh 1 file, có thể dùng replace nhanh bằng PowerShell
+- nếu có migration thì phải có lệnh:
+  - dotnet ef migrations add ...
+  - dotnet ef database update
+- phải có thêm:
+  - dotnet build
+  - dotnet run
+
+==================================================
+3. BỐI CẢNH HỆ THỐNG
+==================================================
+
+Đây là hệ thống đại hội cổ đông (ĐHCĐ) web-only, không dùng mobile app.
+
+Có 2 actor chính:
+
+1) BTC / Admin
+- đăng nhập portal quản trị
+- dùng web scanner trên trình duyệt để quét QR cổ đông
+- thực hiện check-in
+- mở / đóng biểu quyết
+- xem dashboard realtime
+- xem audit
+- export kết quả
+
+2) Cổ đông
+- nhận thư mời có QR hoặc link
+- mở link để xem trạng thái check-in
+- vào portal để biểu quyết trực tuyến
+
+Yêu cầu nghiệp vụ chính:
+- import danh sách cổ đông từ nguồn chốt quyền / VSD
+- freeze snapshot cổ đông theo từng meeting
+- mỗi cổ đông có QR / ticket / token riêng
+- BTC scan QR để check-in
+- sau check-in cổ đông mới đủ điều kiện vote
+- vote có weighted vote theo số cổ phần
+- có single choice
+- có multiple choice
+- có threshold 51% / 65%
+- có quorum realtime
+- có audit log
+- có chống double vote
+- có anti replay cho QR/token
+- có export attendance / result / audit / biên bản
+- realtime dùng SignalR/WebSocket
+- backend theo hướng ASP.NET Core + SignalR + PostgreSQL/SQL
+
+==================================================
+4. THIẾT KẾ TOKEN / QR
+==================================================
+
+QR có dạng:
+https://agm.company.com/ci?t=TOKEN
+
+TOKEN hiện theo hướng:
+- ký số JWT hoặc HMAC
+- có sid
+- có event
+- có exp
+- có type
+- không chứa dữ liệu nhạy cảm dạng plain text
+
+Nhưng production thì tôi KHÔNG muốn chỉ dùng JWT stateless thuần.
+Tôi muốn có bảng Tickets trong DB để:
+- revoke token
+- track trạng thái token
+- track expiry
+- audit
+- anti replay
+
+==================================================
+5. LUỒNG NGHIỆP VỤ CHUẨN PHẢI BÁM
+==================================================
+
+LUỒNG A - TRƯỚC NGÀY HỌP
+1. Admin tạo meeting
+2. Import danh sách cổ đông
+3. Freeze snapshot theo meeting
+4. Generate ticket / QR / token
+5. Gửi thư mời qua email/SMS
+
+LUỒNG B - CHECK-IN BTC
+1. BTC vào /scanner
+2. Đăng nhập
+3. Bật camera
+4. Scan QR
+5. Frontend gọi POST /api/checkin với body { token }
+6. Backend verify token
+7. Backend kiểm tra:
+   - token hợp lệ không
+   - token hết hạn chưa
+   - ticket có bị revoke không
+   - meeting có đang mở check-in không
+   - cổ đông có tồn tại trong snapshot không
+   - đã check-in chưa
+8. Nếu chưa check-in:
+   - update ticket status
+   - insert check-in record
+   - ghi audit log
+   - update quorum
+   - push realtime event
+9. Nếu đã check-in:
+   - trả ALREADY_CHECKED_IN theo kiểu idempotent
+   - không tăng quorum lần 2
+10. Frontend scanner hiển thị:
+   - SUCCESS
+   - ALREADY_CHECKED_IN
+   - TOKEN_INVALID
+   - TOKEN_EXPIRED
+   - TICKET_REVOKED
+   - MEETING_NOT_OPEN_FOR_CHECKIN
+
+LUỒNG C - CỔ ĐÔNG TỰ MỞ LINK
+1. Cổ đông scan QR bằng điện thoại
+2. Mở /ci?t=TOKEN
+3. Backend verify token
+4. Backend trả:
+   - thông tin meeting cơ bản
+   - trạng thái ticket
+   - trạng thái check-in
+   - có được vote chưa
+5. Frontend hiển thị:
+   - đã check-in / chưa check-in
+   - đang được phép vote / chưa đến phiên vote
+
+LUỒNG D - MỞ BIỂU QUYẾT
+1. Admin mở resolution
+2. Backend update resolution status = Open
+3. Ghi audit log
+4. Push SignalR/WebSocket event cho client
+
+LUỒNG E - CỔ ĐÔNG VOTE
+1. Cổ đông vào portal bằng token/link
+2. Gửi POST /api/vote
+3. Backend verify token
+4. Backend kiểm tra:
+   - ticket hợp lệ
+   - ticket đủ điều kiện vote
+   - resolution đang Open
+   - cổ đông chưa vote hoặc rule revote cho phép
+   - validate option theo loại vote
+5. Backend lấy weight từ snapshot trong DB, không tin client
+6. Backend ghi vote
+7. Backend update aggregate
+8. Backend ghi audit log
+9. Backend push realtime delta event
+
+LUỒNG F - ĐÓNG BIỂU QUYẾT / EXPORT
+1. Admin đóng resolution
+2. Backend finalize aggregate
+3. Export:
+   - attendance
+   - vote results
+   - audit report
+   - quorum report
+
+==================================================
+6. NHỮNG GÌ TÔI MUỐN BẠN THIẾT KẾ
+==================================================
+
+Tôi muốn bạn trả lời theo đúng format này:
+
+A. Kiến trúc backend tổng thể
+- module nào có trong hệ thống
+- trách nhiệm từng module
+- data flow giữa các module
+
+B. ERD / DB schema production
+Tối thiểu phải có:
+- Meetings
+- Users
+- ShareholderSnapshots
+- ImportBatches
+- Tickets
+- CheckIns
+- Resolutions
+- ResolutionOptions
+- Votes
+- VoteSelections
+- VoteAggregates
+- QuorumSnapshots
+- AuditLogs
+- NotificationLogs
+
+Với mỗi bảng, phải nêu:
+- field
+- PK
+- FK
+- unique key
+- index
+- field audit
+- ghi chú business
+
+C. Enum / state machine
+Phải chốt:
+- MeetingStatus
+- TicketStatus
+- ResolutionStatus
+- VoteType
+- DenominatorRule
+- AuditAction
+- UserRole
+
+Gợi ý TicketStatus:
+- NEW
+- CHECKED_IN
+- APPROVED_FOR_VOTE
+- VOTED
+- EXPIRED
+- REVOKED
+
+Với state machine phải nêu:
+- state nghĩa là gì
+- transition nào hợp lệ
+- transition nào bị chặn
+
+D. Business rules cực cụ thể
+Phải cover:
+- check-in rule
+- quorum rule
+- weighted vote rule
+- multiple choice validation
+- single choice validation
+- threshold 51% / 65% tính theo mẫu số nào
+- abstain có tính không
+- resolution đóng rồi thì reject vote ra sao
+- revote có cho hay không
+- export rule
+
+E. API contract
+Phải nêu:
+- endpoint
+- auth requirement
+- request mẫu
+- response mẫu
+- mã lỗi chuẩn
+
+Nhóm endpoint bắt buộc:
+- Auth
+- Meetings
+- Snapshot import/freeze
+- Tickets
+- Check-in
+- Voting
+- Dashboard
+- Audit
+- Export
+
+F. Service layer
+Phải có:
+- TokenService
+- MeetingService
+- SnapshotService
+- TicketService
+- CheckinService
+- ResolutionService
+- VotingService
+- QuorumService
+- AuditService
+- NotificationService
+- ExportService
+- SignalRService
+
+Với mỗi service phải nêu:
+- responsibility
+- input/output chính
+- gọi bảng nào
+- publish event nào
+
+G. Security / hardening
+Bắt buộc cover:
+- token ký số + DB ticket state
+- JWT auth + RBAC thật cho admin
+- idempotent check-in
+- anti replay bằng state machine + DB tracking
+- chống double vote bằng:
+  + unique constraint
+  + idempotency key
+  + DB transaction atomic
+  + server-side weight lookup
+- HTTPS
+- rate limit
+- audit
+- logging
+- không log raw token nhạy cảm
+
+H. Thứ tự triển khai backend
+Phải chia phase:
+- phase 1: core schema + auth + ticket + check-in
+- phase 2: resolution + vote + aggregate + SignalR
+- phase 3: audit + export + notification + hardening
+
+==================================================
+7. ĐÁNH GIÁ TÍNH THỰC TẾ
+==================================================
+
+Bạn phải đánh giá rõ:
+- kiến trúc web-only + browser scanner + QR/token + SignalR/WebSocket + Redis/cache + backend stateless có dùng production thực tế được không
+- chỗ nào dùng được
+- chỗ nào chưa đủ
+- chỗ nào bắt buộc phải hardening thêm
+
+Bạn phải nêu rõ:
+- ý tưởng này là đúng hướng và dùng thực tế được
+- nhưng muốn production thì bắt buộc phải làm chặt ở:
+  - auth/RBAC
+  - ticket state
+  - anti replay
+  - anti double vote
+  - transaction atomic
+  - aggregate realtime
+  - audit log
+  - snapshot freeze
+  - export/report
+  - proxy/ủy quyền nếu có
+
+==================================================
+8. CÁCH TRẢ LỜI TÔI MUỐN
+==================================================
+
+- Không nói high-level chung chung
+- Không tự đổi nghiệp vụ
+- Không bỏ sót luồng
+- Bám cực sát flow ở trên
+- Thiết kế phải đủ chi tiết để code thẳng
+- Nếu tôi yêu cầu code tiếp thì phải trả:
+  1. file sẽ tạo/sửa
+  2. code đầy đủ
+  3. PowerShell command block để apply nhanh
+  4. lệnh build/run/migration
+  5. branch name + commit message gợi ý
+
+Bây giờ hãy bắt đầu bằng:
+1. phân tích backend bám đúng flow của tôi
+2. đưa ra ERD / schema / enum / business rules / API / service / security / phase triển khai
+3. sau đó nếu tôi yêu cầu code từng phần thì trả code + PowerShell để apply nhanh

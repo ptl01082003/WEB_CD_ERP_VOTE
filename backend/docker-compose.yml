@@ -1,0 +1,41 @@
+services:
+  api:
+    build:
+      context: ./ShareholderVoting.Api
+      dockerfile: Dockerfile
+    container_name: agm-api
+    ports:
+      - "5238:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__VotingDb: "Server=mssql,1433;Database=AgmVoting;User ID=sa;Password=Strong(!)Password123;TrustServerCertificate=True;Encrypt=False"
+      Jwt__Issuer: "ShareholderVoting.Api"
+      Jwt__Audience: "ShareholderVoting.Admin"
+      Jwt__SigningKey: "CHANGE_ME__VERY_LONG_RANDOM_SECRET_FOR_ADMIN_JWT__2026"
+      TicketToken__SecretKey: "CHANGE_ME__VERY_LONG_RANDOM_SECRET_FOR_TICKET_HMAC__2026"
+      Redis__Enabled: "true"
+      Redis__ConnectionString: "redis:6379"
+      Platform__BaseCheckinUrl: "http://localhost:5238/ci"
+    depends_on:
+      - mssql
+      - redis
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: agm-mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Strong(!)Password123"
+    ports:
+      - "14333:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+  redis:
+    image: redis:7-alpine
+    container_name: agm-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  mssql-data:
