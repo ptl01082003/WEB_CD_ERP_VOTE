@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIS ERP SME | Module Quan Ly Co Dong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__mark">S</div>
+          <div>
+            <p class="eyebrow">SIS ERP SME</p>
+            <h1>Quan Ly Co Dong</h1>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav__item nav__item--active">Tong quan</button>
+          <button class="nav__item">So dang ky</button>
+          <button class="nav__item">Bien dong co phan</button>
+          <button class="nav__item">Nghi quyet</button>
+          <button class="nav__item">Bao cao</button>
+        </nav>
+
+        <section class="sidebar-card">
+          <p class="eyebrow">Kien truc ghep API</p>
+          <h2>Adapter san sang cho C#</h2>
+          <p>
+            Giao dien dang dung mock adapter. Khi co API that, anh chi can thay
+            lop `MockShareholderApi`.
+          </p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Module 04</p>
+            <h2>Bang dieu khien co dong va so huu co phan</h2>
+            <p class="hero__text">
+              Tiep can theo huong tach lop, shard state, tai su dung view node,
+              xac thuc QR one-time va de duong noi API C# sau nay.
+            </p>
+          </div>
+
+          <div class="hero__actions">
+            <button class="button button--ghost">Cap session vote</button>
+            <button class="button">Mo phong check-in</button>
+          </div>
+        </header>
+
+        <section class="metrics" id="metrics"></section>
+
+        <section class="security-layout">
+          <div class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Bao mat check-in</p>
+                <h3>QR code one-time + MST + hash xac thuc</h3>
+              </div>
+              <span class="badge">HTTPS ONLY</span>
+            </div>
+
+            <div id="securityTicket" class="detail-card"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Auth vote</p>
+                <h3>JWT / token cho phien bo phieu</h3>
+              </div>
+              <span class="badge">RBAC</span>
+            </div>
+
+            <div id="authList" class="stack-list"></div>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <div class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Danh sach</p>
+                <h3>Ho so co dong</h3>
+              </div>
+
+              <div class="filters">
+                <input id="searchInput" type="search" placeholder="Tim ma, ten, CCCD..." />
+                <select id="groupFilter">
+                  <option value="ALL">Tat ca nhom</option>
+                  <option value="FOUNDING">Sang lap</option>
+                  <option value="STRATEGIC">Chien luoc</option>
+                  <option value="INTERNAL">Noi bo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table">
+              <div class="table__head">
+                <span>Ma</span>
+                <span>Co dong</span>
+                <span>Nhom</span>
+                <span>Co phan</span>
+                <span>Ti le</span>
+                <span>Trang thai</span>
+              </div>
+              <div id="shareholderRows" class="table__body"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Chi tiet</p>
+                <h3 id="detailName">Dang tai du lieu</h3>
+              </div>
+              <span id="detailBadge" class="badge">CHO DONG BO</span>
+            </div>
+
+            <div id="detailCard" class="detail-card"></div>
+
+            <div class="panel__subsection">
+              <div class="panel__minihead">
+                <p class="eyebrow">Lich su</p>
+                <strong>Bien dong gan nhat</strong>
+              </div>
+              <div id="activityList" class="activity-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ops-layout">
+          <div class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Realtime</p>
+                <h3>Dong bo dashboard tuc thi</h3>
+              </div>
+              <span class="badge" id="currentConnection">WebSocket</span>
+            </div>
+
+            <div id="transportCards" class="transport-grid"></div>
+
+            <div class="panel__subsection">
+              <div class="panel__minihead">
+                <p class="eyebrow">Live events</p>
+                <strong>Cap nhat check-in, vote, co phan</strong>
+              </div>
+              <div id="realtimeFeed" class="activity-list"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Audit</p>
+                <h3>Log phuc vu co quan quan ly</h3>
+              </div>
+              <span class="badge">IMMUTABLE</span>
+            </div>
+
+            <div id="auditList" class="audit-list"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Cross-platform</p>
+              <h3>Flutter / React Native cho tablet va mobile</h3>
+            </div>
+            <span class="badge">RESPONSIVE CORE</span>
+          </div>
+
+          <div id="mobileCards" class="mobile-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
