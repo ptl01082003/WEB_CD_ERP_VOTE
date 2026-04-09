@@ -1,7 +1,7 @@
 [
   {
     "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_2",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_12",
     "RelativePath": "",
     "HttpMethod": "GET",
     "IsController": false,
@@ -17,8 +17,8 @@
   },
   {
     "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_4",
-    "RelativePath": "api/admin/dashboard",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_13",
+    "RelativePath": "api",
     "HttpMethod": "GET",
     "IsController": false,
     "Order": 0,
@@ -32,215 +32,1108 @@
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_3",
+    "ContainingType": "ShareholderVoting.Api.Controllers.AuthController",
+    "Method": "Login",
     "RelativePath": "api/admin/login",
     "HttpMethod": "POST",
-    "IsController": false,
+    "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "command",
-        "Type": "ShareholderVoting.Api.Contracts.AdminLoginCommand",
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.AdminLoginRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "ShareholderVoting.Api.Contracts.AdminLoginResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 401
       }
+    ],
+    "Tags": [
+      "Auth"
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_8",
-    "RelativePath": "api/admin/shareholder-access",
+    "ContainingType": "ShareholderVoting.Api.Controllers.AuditController",
+    "Method": "Get",
+    "RelativePath": "api/audit/{meetingId}",
     "HttpMethod": "GET",
-    "IsController": false,
+    "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "meetingCode",
-        "Type": "System.String",
+        "Name": "meetingId",
+        "Type": "System.Int64",
         "IsRequired": true
       },
       {
-        "Name": "ticket",
-        "Type": "System.String",
-        "IsRequired": true
-      },
-      {
-        "Name": "token",
-        "Type": "System.String",
-        "IsRequired": true
+        "Name": "take",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "System.Collections.Generic.IReadOnlyCollection\u00601[[ShareholderVoting.Api.Contracts.AuditLogResponse, ShareholderVoting.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
       }
+    ],
+    "Tags": [
+      "Audit"
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_9",
-    "RelativePath": "api/admin/shareholder-access/approve",
+    "ContainingType": "ShareholderVoting.Api.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/auth/login",
     "HttpMethod": "POST",
-    "IsController": false,
+    "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "command",
-        "Type": "ShareholderVoting.Api.Contracts.ApproveShareholderAccessCommand",
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.AdminLoginRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "ShareholderVoting.Api.Contracts.AdminLoginResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 401
       }
+    ],
+    "Tags": [
+      "Auth"
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_5",
-    "RelativePath": "api/admin/users",
+    "ContainingType": "ShareholderVoting.Api.Controllers.CheckinController",
+    "Method": "Checkin",
+    "RelativePath": "api/checkin",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.CheckinRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.CheckinResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 401
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 410
+      }
+    ],
+    "Tags": [
+      "Checkin"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.TicketsController",
+    "Method": "ResolvePortal",
+    "RelativePath": "api/ci",
     "HttpMethod": "GET",
-    "IsController": false,
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "t",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.PortalAccessResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 401
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 410
+      }
+    ],
+    "Tags": [
+      "Tickets"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.DashboardController",
+    "Method": "Get",
+    "RelativePath": "api/dashboard/{meetingId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.DashboardResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Dashboard"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ExportController",
+    "Method": "Attendance",
+    "RelativePath": "api/export/{meetingId}/attendance",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Export"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ExportController",
+    "Method": "Audit",
+    "RelativePath": "api/export/{meetingId}/audit",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Export"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ExportController",
+    "Method": "ResolutionResults",
+    "RelativePath": "api/export/resolutions/{resolutionId}/results",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "resolutionId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Export"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.InfrastructureController",
+    "Method": "GetRealtimeStrategy",
+    "RelativePath": "api/infrastructure/realtime-strategy",
+    "HttpMethod": "GET",
+    "IsController": true,
     "Order": 0,
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "ShareholderVoting.Api.Contracts.RealtimeStrategyResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
       }
+    ],
+    "Tags": [
+      "Dashboard"
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_6",
-    "RelativePath": "api/admin/users",
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "Create",
+    "RelativePath": "api/meetings",
     "HttpMethod": "POST",
-    "IsController": false,
+    "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "command",
-        "Type": "ShareholderVoting.Api.Contracts.UpsertAdminUserCommand",
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.CreateMeetingRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "ShareholderVoting.Api.Contracts.MeetingResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_11",
-    "RelativePath": "api/admin/vote",
-    "HttpMethod": "POST",
-    "IsController": false,
-    "Order": 0,
-    "Parameters": [
+      },
       {
-        "Name": "command",
-        "Type": "ShareholderVoting.Api.Contracts.VoteCommand",
-        "IsRequired": true
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Void",
-        "MediaTypes": [],
-        "StatusCode": 200
-      }
+    "Tags": [
+      "Meetings"
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_10",
-    "RelativePath": "api/check-in/{shareholderCode}",
-    "HttpMethod": "POST",
-    "IsController": false,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "shareholderCode",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Void",
-        "MediaTypes": [],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_7",
-    "RelativePath": "api/shareholder/access",
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "Get",
+    "RelativePath": "api/meetings/{meetingId}",
     "HttpMethod": "GET",
-    "IsController": false,
+    "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "meetingCode",
-        "Type": "System.String",
-        "IsRequired": true
-      },
-      {
-        "Name": "ticket",
-        "Type": "System.String",
-        "IsRequired": true
-      },
-      {
-        "Name": "token",
-        "Type": "System.String",
+        "Name": "meetingId",
+        "Type": "System.Int64",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "ShareholderVoting.Api.Contracts.MeetingResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
       }
+    ],
+    "Tags": [
+      "Meetings"
     ]
   },
   {
-    "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_12",
-    "RelativePath": "api/shareholder/vote",
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "SendNotifications",
+    "RelativePath": "api/meetings/{meetingId}/notifications/send",
     "HttpMethod": "POST",
-    "IsController": false,
+    "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "command",
-        "Type": "ShareholderVoting.Api.Contracts.ShareholderVoteCommand",
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.SendMeetingNotificationsRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "ShareholderVoting.Api.Contracts.SendMeetingNotificationsResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
       }
+    ],
+    "Tags": [
+      "Meetings"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ShareholdersController",
+    "Method": "ListProxies",
+    "RelativePath": "api/meetings/{meetingId}/proxies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IReadOnlyCollection\u00601[[ShareholderVoting.Api.Contracts.ProxyAuthorizationResponse, ShareholderVoting.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Shareholders"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ShareholdersController",
+    "Method": "CreateProxy",
+    "RelativePath": "api/meetings/{meetingId}/proxies",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.CreateProxyAuthorizationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.ProxyAuthorizationResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      }
+    ],
+    "Tags": [
+      "Shareholders"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "ListResolutions",
+    "RelativePath": "api/meetings/{meetingId}/resolutions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IReadOnlyCollection\u00601[[ShareholderVoting.Api.Contracts.ResolutionResponse, ShareholderVoting.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Meetings"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "CreateResolution",
+    "RelativePath": "api/meetings/{meetingId}/resolutions",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.CreateResolutionRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.ResolutionResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      }
+    ],
+    "Tags": [
+      "Meetings"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ShareholdersController",
+    "Method": "ListShareholders",
+    "RelativePath": "api/meetings/{meetingId}/shareholders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IReadOnlyCollection\u00601[[ShareholderVoting.Api.Contracts.ShareholderProxySummaryDto, ShareholderVoting.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Shareholders"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ShareholdersController",
+    "Method": "FreezeSnapshot",
+    "RelativePath": "api/meetings/{meetingId}/shareholders/freeze",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.FreezeSnapshotRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.FreezeSnapshotResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ],
+    "Tags": [
+      "Shareholders"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ShareholdersController",
+    "Method": "ImportShareholders",
+    "RelativePath": "api/meetings/{meetingId}/shareholders/import",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.ImportShareholdersRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.ImportBatchResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ],
+    "Tags": [
+      "Shareholders"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "UpdateStatus",
+    "RelativePath": "api/meetings/{meetingId}/status",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.UpdateMeetingStatusRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.MeetingResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      }
+    ],
+    "Tags": [
+      "Meetings"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.MeetingsController",
+    "Method": "GenerateTickets",
+    "RelativePath": "api/meetings/{meetingId}/tickets/generate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meetingId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.GenerateTicketsRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.GenerateTicketsResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      }
+    ],
+    "Tags": [
+      "Meetings"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.ShareholdersController",
+    "Method": "RevokeProxy",
+    "RelativePath": "api/proxies/{proxyAuthorizationId}/revoke",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "proxyAuthorizationId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.RevokeProxyAuthorizationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.ProxyAuthorizationResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ],
+    "Tags": [
+      "Shareholders"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.VotingController",
+    "Method": "GetResolutionResult",
+    "RelativePath": "api/resolutions/{resolutionId}/results",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "resolutionId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.ResolutionResultResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ],
+    "Tags": [
+      "Voting"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.VotingController",
+    "Method": "UpdateResolutionStatus",
+    "RelativePath": "api/resolutions/{resolutionId}/status",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "resolutionId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.UpdateResolutionStatusRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.ResolutionResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      }
+    ],
+    "Tags": [
+      "Voting"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.TicketsController",
+    "Method": "PreviewEmail",
+    "RelativePath": "api/tickets/{ticketId}/email-preview",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.NotificationEmailPreviewResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ],
+    "Tags": [
+      "Tickets"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.TicketsController",
+    "Method": "Revoke",
+    "RelativePath": "api/tickets/{ticketId}/revoke",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.RevokeTicketRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "Tags": [
+      "Tickets"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.TicketsController",
+    "Method": "SendTestEmail",
+    "RelativePath": "api/tickets/{ticketId}/test-email",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ticketId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.SendTestEmailRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.NotificationDispatchResult",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 400
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ],
+    "Tags": [
+      "Tickets"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.TicketsController",
+    "Method": "SendSingle",
+    "RelativePath": "api/tickets/send",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.SendSingleNotificationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.NotificationDispatchResult",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Tickets"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.VotingController",
+    "Method": "Vote",
+    "RelativePath": "api/voting/vote",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ShareholderVoting.Api.Contracts.CastVoteRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ShareholderVoting.Api.Contracts.VoteReceiptResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "ShareholderVoting.Api.Common.ApiErrorEnvelope",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 409
+      }
+    ],
+    "Tags": [
+      "Voting"
+    ]
+  },
+  {
+    "ContainingType": "ShareholderVoting.Api.Controllers.WorkflowController",
+    "Method": "GetStateMachines",
+    "RelativePath": "api/workflow/state-machines",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IReadOnlyCollection\u00601[[ShareholderVoting.Api.Contracts.WorkflowStateMachineResponse, ShareholderVoting.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Dashboard"
     ]
   }
 ]

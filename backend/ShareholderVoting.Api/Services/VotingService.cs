@@ -2,10 +2,11 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Options;
-using ShareholderVoting.Api.Contracts;
+using ShareholderVoting.Api.Contracts.Legacy;
 using ShareholderVoting.Api.Data;
 using ShareholderVoting.Api.Hubs;
 using ShareholderVoting.Api.Models;
+using ApiVoteCommand = ShareholderVoting.Api.Contracts.VoteCommand;
 
 namespace ShareholderVoting.Api.Services;
 
@@ -226,7 +227,7 @@ public sealed class VotingService
         return BuildDashboard();
     }
 
-    public DashboardDto CastVote(VoteCommand command)
+    public DashboardDto CastVote(ApiVoteCommand command)
     {
         _workflowRepository.SaveVote(
             _dataSourceOptions.MeetingCode,

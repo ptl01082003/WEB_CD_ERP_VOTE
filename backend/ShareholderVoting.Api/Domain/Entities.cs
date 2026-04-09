@@ -34,6 +34,7 @@ public sealed class Meeting : AuditableEntity
     public List<CheckIn> CheckIns { get; set; } = [];
     public List<Resolution> Resolutions { get; set; } = [];
     public List<QuorumSnapshot> QuorumSnapshots { get; set; } = [];
+    public List<ProxyAuthorization> ProxyAuthorizations { get; set; } = [];
 }
 
 public sealed class User : AuditableEntity
@@ -108,6 +109,7 @@ public sealed class ShareholderSnapshot : AuditableEntity
 
     public List<Ticket> Tickets { get; set; } = [];
     public List<CheckIn> CheckIns { get; set; } = [];
+    public List<ProxyAuthorization> ProxyAuthorizations { get; set; } = [];
 }
 
 public sealed class Ticket : AuditableEntity
@@ -271,4 +273,26 @@ public sealed class NotificationLog : AuditableEntity
     public string? ProviderMessageId { get; set; }
     public DateTime? SentAtUtc { get; set; }
     public string? FailureReason { get; set; }
+}
+
+public sealed class ProxyAuthorization : AuditableEntity
+{
+    public long MeetingId { get; set; }
+    public Meeting? Meeting { get; set; }
+    public long GrantorSnapshotId { get; set; }
+    public ShareholderSnapshot? GrantorSnapshot { get; set; }
+    public string DelegateName { get; set; } = string.Empty;
+    public string? DelegateNationalIdMasked { get; set; }
+    public string? DelegateEmail { get; set; }
+    public string? DelegatePhoneMasked { get; set; }
+    public ProxyScope Scope { get; set; } = ProxyScope.AttendanceAndVote;
+    public ProxyAuthorizationStatus Status { get; set; } = ProxyAuthorizationStatus.Active;
+    public DateTime EffectiveFromUtc { get; set; } = DateTime.UtcNow;
+    public DateTime? EffectiveToUtc { get; set; }
+    public DateTime ApprovedAtUtc { get; set; } = DateTime.UtcNow;
+    public long? ApprovedByUserId { get; set; }
+    public DateTime? RevokedAtUtc { get; set; }
+    public long? RevokedByUserId { get; set; }
+    public string? RevokedReason { get; set; }
+    public string? Notes { get; set; }
 }

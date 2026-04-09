@@ -19,7 +19,7 @@ public sealed class TicketTokenService(IOptions<TicketTokenOptions> options)
             MeetingId: meetingId,
             MeetingCode: meetingCode,
             Type: ticket.TokenType.ToString().ToUpperInvariant(),
-            Exp: ticket.ExpiresAtUtc,
+            ExpUnix: new DateTimeOffset(DateTime.SpecifyKind(ticket.ExpiresAtUtc, DateTimeKind.Utc)).ToUnixTimeSeconds(),
             Jti: $"v{ticket.TokenVersion}");
 
         var payloadJson = JsonSerializer.Serialize(payload);
@@ -72,7 +72,7 @@ public sealed class TicketTokenService(IOptions<TicketTokenOptions> options)
             return TicketTokenValidationResult.Invalid("TOKEN_INVALID", "Token payload is missing sid.");
         }
 
-        if (payload.Exp <= DateTime.UtcNow)
+        if (DateTimeOffset.FromUnixTimeSeconds(payload.ExpUnix).UtcDateTime <= DateTime.UtcNow)
         {
             return TicketTokenValidationResult.Invalid("TOKEN_EXPIRED", "Token has expired.");
         }
@@ -88,7 +88,7 @@ public sealed record TicketTokenPayload(
     long MeetingId,
     string MeetingCode,
     string Type,
-    DateTime Exp,
+    long ExpUnix,
     string Jti);
 
 public sealed class TicketTokenValidationResult

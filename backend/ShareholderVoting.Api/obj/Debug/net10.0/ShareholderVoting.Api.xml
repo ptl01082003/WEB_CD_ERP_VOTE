@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ShareholderVoting.Api</name>
+    </assembly>
+    <members>
+        <member name="M:ShareholderVoting.Api.Controllers.AuthController.Login(ShareholderVoting.Api.Contracts.AdminLoginRequest,System.Threading.CancellationToken)">
+            <summary>
+            Authenticates an admin/BTC user and returns a JWT Bearer token for protected APIs.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.CheckinController.Checkin(ShareholderVoting.Api.Contracts.CheckinRequest,System.Threading.CancellationToken)">
+            <summary>
+            Processes a BTC scanner check-in request using a ticket token and returns the quorum delta.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.Create(ShareholderVoting.Api.Contracts.CreateMeetingRequest,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new AGM meeting shell before shareholder snapshot freeze.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.Get(System.Int64,System.Threading.CancellationToken)">
+            <summary>
+            Retrieves a meeting and its current workflow state.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.UpdateStatus(System.Int64,ShareholderVoting.Api.Contracts.UpdateMeetingStatusRequest,System.Threading.CancellationToken)">
+            <summary>
+            Moves a meeting through the allowed state machine.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.GenerateTickets(System.Int64,ShareholderVoting.Api.Contracts.GenerateTicketsRequest,System.Threading.CancellationToken)">
+            <summary>
+            Generates one ticket/token per frozen shareholder snapshot.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.ListResolutions(System.Int64,System.Threading.CancellationToken)">
+            <summary>
+            Lists all resolutions defined for a meeting.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.CreateResolution(System.Int64,ShareholderVoting.Api.Contracts.CreateResolutionRequest,System.Threading.CancellationToken)">
+            <summary>
+            Creates a voting resolution with single-choice or multi-choice options.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.MeetingsController.SendNotifications(System.Int64,ShareholderVoting.Api.Contracts.SendMeetingNotificationsRequest,System.Threading.CancellationToken)">
+            <summary>
+            Sends meeting invite notifications in bulk for the generated ticket set.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.ShareholdersController.ImportShareholders(System.Int64,ShareholderVoting.Api.Contracts.ImportShareholdersRequest,System.Threading.CancellationToken)">
+            <summary>
+            Imports the shareholder/VSD freeze source rows into an import batch.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.ShareholdersController.FreezeSnapshot(System.Int64,ShareholderVoting.Api.Contracts.FreezeSnapshotRequest,System.Threading.CancellationToken)">
+            <summary>
+            Freezes a previously imported batch into immutable meeting shareholder snapshots.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.ShareholdersController.ListShareholders(System.Int64,System.Threading.CancellationToken)">
+            <summary>
+            Lists shareholder snapshots together with active proxy visibility.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.ShareholdersController.ListProxies(System.Int64,System.Threading.CancellationToken)">
+            <summary>
+            Lists proxy authorizations configured for the meeting.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.ShareholdersController.CreateProxy(System.Int64,ShareholderVoting.Api.Contracts.CreateProxyAuthorizationRequest,System.Threading.CancellationToken)">
+            <summary>
+            Creates a proxy authorization for a shareholder snapshot in the meeting.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.ShareholdersController.RevokeProxy(System.Int64,ShareholderVoting.Api.Contracts.RevokeProxyAuthorizationRequest,System.Threading.CancellationToken)">
+            <summary>
+            Revokes an active proxy authorization.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.TicketsController.ResolvePortal(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Resolves a portal/check-in token and returns meeting, shareholder, ticket, and proxy visibility data.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.TicketsController.PreviewEmail(System.Int64,System.Threading.CancellationToken)">
+            <summary>
+            Returns the rendered invite email payload for a specific ticket.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.TicketsController.SendTestEmail(System.Int64,ShareholderVoting.Api.Contracts.SendTestEmailRequest,System.Threading.CancellationToken)">
+            <summary>
+            Sends a one-off test email for a specific ticket.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.TicketsController.Revoke(System.Int64,ShareholderVoting.Api.Contracts.RevokeTicketRequest,System.Threading.CancellationToken)">
+            <summary>
+            Revokes a ticket so the token can no longer be used for check-in or portal access.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.TicketsController.SendSingle(ShareholderVoting.Api.Contracts.SendSingleNotificationRequest,System.Threading.CancellationToken)">
+            <summary>
+            Sends a one-off notification for a specific ticket.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.VotingController.UpdateResolutionStatus(System.Int64,ShareholderVoting.Api.Contracts.UpdateResolutionStatusRequest,System.Threading.CancellationToken)">
+            <summary>
+            Opens, closes, reopens, or finalizes a resolution according to the workflow rules.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.VotingController.GetResolutionResult(System.Int64,System.Threading.CancellationToken)">
+            <summary>
+            Returns the latest aggregate result for a resolution.
+            </summary>
+        </member>
+        <member name="M:ShareholderVoting.Api.Controllers.VotingController.Vote(ShareholderVoting.Api.Contracts.CastVoteRequest,System.Threading.CancellationToken)">
+            <summary>
+            Casts a shareholder vote using the ticket token and server-side voting weight.
+            </summary>
+        </member>
+        <member name="T:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

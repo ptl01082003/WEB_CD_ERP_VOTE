@@ -1,9 +1,0 @@
-Security Warning: The negotiated TLS 1.0 is an insecure protocol and is supported for backward compatibility only. The recommended protocol version is TLS 1.2 and later.
-info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://localhost:5239
-info: Microsoft.Hosting.Lifetime[0]
-      Application started. Press Ctrl+C to shut down.
-info: Microsoft.Hosting.Lifetime[0]
-      Hosting environment: Production
-info: Microsoft.Hosting.Lifetime[0]
-      Content root path: D:\WEB_CD_ERP_VOTE\backend\ShareholderVoting.Api\bin_codex

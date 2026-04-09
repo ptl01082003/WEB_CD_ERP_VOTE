@@ -1,0 +1,452 @@
+{
+  "info": {
+    "_postman_id": "2f64a4cd-f65a-4c42-b4b5-bb09a3ffbe84",
+    "name": "Shareholder Voting API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection cho BTC test nhanh full flow AGM backend."
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('jwt', json.accessToken);",
+                  "pm.collectionVariables.set('adminUserId', json.user.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meetings",
+      "item": [
+        {
+          "name": "Create Meeting",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('meetingId', json.id);",
+                  "pm.collectionVariables.set('meetingCode', json.code);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"DHCD-{{$timestamp}}\",\n  \"name\": \"DHCD Demo {{$timestamp}}\",\n  \"scheduledAtUtc\": \"2026-12-31T02:00:00Z\",\n  \"timezone\": \"Asia/Bangkok\"\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings"
+          }
+        },
+        {
+          "name": "Import Shareholders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('importBatchId', json.importBatchId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceFileName\": \"postman-demo.json\",\n  \"rows\": [\n    {\n      \"shareholderCode\": \"PM001\",\n      \"shareholderName\": \"Postman Demo 1\",\n      \"email\": \"pm001@example.com\",\n      \"phone\": \"0901111111\",\n      \"shareQuantity\": 100000,\n      \"votingWeight\": 100000,\n      \"attendanceEligible\": true,\n      \"votingEligible\": true\n    },\n    {\n      \"shareholderCode\": \"PM002\",\n      \"shareholderName\": \"Postman Demo 2\",\n      \"email\": \"pm002@example.com\",\n      \"phone\": \"0902222222\",\n      \"shareQuantity\": 150000,\n      \"votingWeight\": 150000,\n      \"attendanceEligible\": true,\n      \"votingEligible\": true\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings/{{meetingId}}/shareholders/import"
+          }
+        },
+        {
+          "name": "Freeze Snapshot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"importBatchId\": {{importBatchId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings/{{meetingId}}/shareholders/freeze"
+          }
+        },
+        {
+          "name": "Generate Tickets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.tickets && json.tickets.length > 0) {",
+                  "  pm.collectionVariables.set('ticketId', json.tickets[0].ticketId);",
+                  "  pm.collectionVariables.set('portalToken', json.tickets[0].rawToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"includeRawTokensInResponse\": true,\n  \"portalBaseUrl\": \"{{baseUrl}}/ci\"\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings/{{meetingId}}/tickets/generate"
+          }
+        },
+        {
+          "name": "Bulk Send Notifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sendEmail\": true,\n  \"sendSms\": false,\n  \"regenerateMissingTickets\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings/{{meetingId}}/notifications/send"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Preview Email HTML",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/tickets/{{ticketId}}/email-preview"
+          }
+        },
+        {
+          "name": "Send Test Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"toEmail\": \"{{testEmail}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tickets/{{ticketId}}/test-email"
+          }
+        },
+        {
+          "name": "Resolve Portal Token",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/ci?t={{portalToken}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkin And Vote",
+      "item": [
+        {
+          "name": "Open Checkin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CheckinOpen\"\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings/{{meetingId}}/status"
+          }
+        },
+        {
+          "name": "Checkin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{portalToken}}\",\n  \"scannerDeviceId\": \"POSTMAN-SCANNER\",\n  \"idempotencyKey\": \"{{$guid}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/checkin"
+          }
+        },
+        {
+          "name": "Create Resolution",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('resolutionId', json.id);",
+                  "if (json.options && json.options.length > 0) {",
+                  "  pm.collectionVariables.set('resolutionOptionId', json.options[0].id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PM-R1\",\n  \"title\": \"Thong qua nghi quyet demo\",\n  \"displayOrder\": 1,\n  \"voteType\": \"SingleChoice\",\n  \"thresholdPercent\": 51,\n  \"denominatorRule\": \"PresentShares\",\n  \"allowRevote\": false,\n  \"options\": [\n    { \"code\": \"YES\", \"label\": \"Tan thanh\", \"displayOrder\": 1, \"countsAsAbstain\": false, \"countsAsAgainst\": false },\n    { \"code\": \"NO\", \"label\": \"Khong tan thanh\", \"displayOrder\": 2, \"countsAsAbstain\": false, \"countsAsAgainst\": true },\n    { \"code\": \"ABS\", \"label\": \"Khong y kien\", \"displayOrder\": 3, \"countsAsAbstain\": true, \"countsAsAgainst\": false }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/meetings/{{meetingId}}/resolutions"
+          }
+        },
+        {
+          "name": "Open Resolution",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Open\"\n}"
+            },
+            "url": "{{baseUrl}}/api/resolutions/{{resolutionId}}/status"
+          }
+        },
+        {
+          "name": "Cast Vote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{portalToken}}\",\n  \"resolutionId\": {{resolutionId}},\n  \"optionIds\": [{{resolutionOptionId}}],\n  \"idempotencyKey\": \"{{$guid}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/voting/vote"
+          }
+        },
+        {
+          "name": "Resolution Result",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/resolutions/{{resolutionId}}/results"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit And Export",
+      "item": [
+        {
+          "name": "Audit Trail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/audit/{{meetingId}}?take=50"
+          }
+        },
+        {
+          "name": "Export Attendance CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/export/meetings/{{meetingId}}/attendance.csv"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5238"
+    },
+    {
+      "key": "username",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "value": "Admin@123456"
+    },
+    {
+      "key": "testEmail",
+      "value": "btc@example.com"
+    },
+    {
+      "key": "jwt",
+      "value": ""
+    },
+    {
+      "key": "meetingId",
+      "value": ""
+    },
+    {
+      "key": "importBatchId",
+      "value": ""
+    },
+    {
+      "key": "ticketId",
+      "value": ""
+    },
+    {
+      "key": "portalToken",
+      "value": ""
+    },
+    {
+      "key": "resolutionId",
+      "value": ""
+    },
+    {
+      "key": "resolutionOptionId",
+      "value": ""
+    }
+  ]
+}

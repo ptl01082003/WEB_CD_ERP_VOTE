@@ -1,0 +1,486 @@
+Using launch settings from D:\LONG\Project\WEB_CD_ERP_VOTE\backend\ShareholderVoting.Api\Properties\launchSettings.json...
+Building...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @result int;
+      EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+      SELECT @result
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+      BEGIN
+          CREATE TABLE [__EFMigrationsHistory] (
+              [MigrationId] nvarchar(150) NOT NULL,
+              [ProductVersion] nvarchar(32) NOT NULL,
+              CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+          );
+      END;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @result int;
+      EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+      SELECT @result
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (54ms) [Parameters=[@seed_Username='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[CreatedAtUtc], [u].[CreatedByUserId], [u].[DisplayName], [u].[Email], [u].[IsActive], [u].[LastLoginAtUtc], [u].[PasswordHash], [u].[Role], [u].[RowVersion], [u].[UpdatedAtUtc], [u].[UpdatedByUserId], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[Username] = @seed_Username
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5238
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\LONG\Project\WEB_CD_ERP_VOTE\backend\ShareholderVoting.Api
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@request_Username='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [u].[Id], [u].[CreatedAtUtc], [u].[CreatedByUserId], [u].[DisplayName], [u].[Email], [u].[IsActive], [u].[LastLoginAtUtc], [u].[PasswordHash], [u].[Role], [u].[RowVersion], [u].[UpdatedAtUtc], [u].[UpdatedByUserId], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[Username] = @request_Username
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p1='?' (DbType = Int64), @p0='?' (DbType = DateTime2), @p2='?' (Size = 8) (DbType = Binary)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      UPDATE [Users] SET [LastLoginAtUtc] = @p0
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p1 AND [RowVersion] = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@request_Code='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Meetings] AS [m]
+              WHERE [m].[Code] = @request_Code) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int64), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = DateTime2), @p9='?' (DbType = DateTime2), @p10='?' (DbType = Int64), @p11='?' (DbType = Int32), @p12='?' (Size = 4000), @p13='?' (DbType = Int32), @p14='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p15='?' (DbType = DateTime2), @p16='?' (DbType = Int64), @p17='?' (DbType = DateTime2), @p18='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Meetings] ([CheckinCloseAtUtc], [CheckinOpenAtUtc], [Code], [CreatedAtUtc], [CreatedByUserId], [Description], [MetadataJson], [Name], [ScheduledAtUtc], [SnapshotFrozenAtUtc], [SnapshotImportBatchId], [Status], [Timezone], [TotalEligibleShareholders], [TotalEligibleShares], [UpdatedAtUtc], [UpdatedByUserId], [VotingCloseAtUtc], [VotingOpenAtUtc])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc]
+      FROM [Meetings] AS [m]
+      WHERE [m].[Id] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int64), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int64), @p5='?' (DbType = Int32), @p6='?' (DbType = Int64), @p7='?' (Size = 4000), @p8='?' (Size = 4000), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime2), @p14='?' (DbType = Int64), @p15='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [ImportBatches] ([CreatedAtUtc], [CreatedByUserId], [ErrorSummary], [ImportedAtUtc], [ImportedBy], [InvalidRows], [MeetingId], [RawStoragePath], [SourceChecksum], [SourceFileName], [SourceType], [Status], [TotalRows], [UpdatedAtUtc], [UpdatedByUserId], [ValidRows])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p16='?' (Size = 4000), @p17='?' (DbType = Boolean), @p18='?' (DbType = DateTime2), @p19='?' (DbType = Int64), @p20='?' (Size = 4000), @p21='?' (DbType = Int64), @p22='?' (DbType = Boolean), @p23='?' (Size = 4000), @p24='?' (Size = 4000), @p25='?' (Size = 4000), @p26='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p27='?' (Size = 4000), @p28='?' (Size = 4000), @p29='?' (DbType = DateTime2), @p30='?' (DbType = Int64), @p31='?' (Size = 4000), @p32='?' (DbType = Boolean), @p33='?' (Precision = 20) (Scale = 4) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [ImportBatchRows] ([Address], [AttendanceEligible], [CreatedAtUtc], [CreatedByUserId], [Email], [ImportBatchId], [IsValid], [Phone], [RepresentativeDocumentNo], [RepresentativeName], [ShareQuantity], [ShareholderCode], [ShareholderName], [UpdatedAtUtc], [UpdatedByUserId], [ValidationErrors], [VotingEligible], [VotingWeight])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc]
+      FROM [Meetings] AS [m]
+      WHERE [m].[Id] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@request_ImportBatchId='?' (DbType = Int64), @meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [i1].[Id], [i1].[CreatedAtUtc], [i1].[CreatedByUserId], [i1].[ErrorSummary], [i1].[ImportedAtUtc], [i1].[ImportedBy], [i1].[InvalidRows], [i1].[MeetingId], [i1].[RawStoragePath], [i1].[RowVersion], [i1].[SourceChecksum], [i1].[SourceFileName], [i1].[SourceType], [i1].[Status], [i1].[TotalRows], [i1].[UpdatedAtUtc], [i1].[UpdatedByUserId], [i1].[ValidRows], [i0].[Id], [i0].[Address], [i0].[AttendanceEligible], [i0].[CreatedAtUtc], [i0].[CreatedByUserId], [i0].[Email], [i0].[ImportBatchId], [i0].[IsValid], [i0].[Phone], [i0].[RepresentativeDocumentNo], [i0].[RepresentativeName], [i0].[RowVersion], [i0].[ShareQuantity], [i0].[ShareholderCode], [i0].[ShareholderName], [i0].[UpdatedAtUtc], [i0].[UpdatedByUserId], [i0].[ValidationErrors], [i0].[VotingEligible], [i0].[VotingWeight]
+      FROM (
+          SELECT TOP(2) [i].[Id], [i].[CreatedAtUtc], [i].[CreatedByUserId], [i].[ErrorSummary], [i].[ImportedAtUtc], [i].[ImportedBy], [i].[InvalidRows], [i].[MeetingId], [i].[RawStoragePath], [i].[RowVersion], [i].[SourceChecksum], [i].[SourceFileName], [i].[SourceType], [i].[Status], [i].[TotalRows], [i].[UpdatedAtUtc], [i].[UpdatedByUserId], [i].[ValidRows]
+          FROM [ImportBatches] AS [i]
+          WHERE [i].[Id] = @request_ImportBatchId AND [i].[MeetingId] = @meetingId
+      ) AS [i1]
+      LEFT JOIN [ImportBatchRows] AS [i0] ON [i1].[Id] = [i0].[ImportBatchId]
+      ORDER BY [i1].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p3='?' (DbType = Int64), @p4='?' (Size = 8) (DbType = Binary), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 8) (DbType = Binary), @p5='?' (DbType = DateTime2), @p6='?' (DbType = Int64), @p7='?' (DbType = Int32), @p8='?' (DbType = Int32), @p9='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p10='?' (DbType = DateTime2), @p11='?' (DbType = Int64), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (DbType = DateTime2), @p17='?' (DbType = Int64), @p18='?' (Size = 4000), @p19='?' (DbType = DateTime2), @p20='?' (DbType = Int64), @p21='?' (DbType = Int64), @p22='?' (Size = 4000), @p23='?' (Size = 4000), @p24='?' (Size = 4000), @p25='?' (Size = 4000), @p26='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p27='?' (Size = 450), @p28='?' (Size = 4000), @p29='?' (Size = 4000), @p30='?' (DbType = DateTime2), @p31='?' (DbType = Int64), @p32='?' (DbType = Boolean), @p33='?' (Precision = 20) (Scale = 4) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [ImportBatches] SET [Status] = @p0, [UpdatedAtUtc] = @p1, [UpdatedByUserId] = @p2
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p3 AND [RowVersion] = @p4;
+      UPDATE [Meetings] SET [SnapshotFrozenAtUtc] = @p5, [SnapshotImportBatchId] = @p6, [Status] = @p7, [TotalEligibleShareholders] = @p8, [TotalEligibleShares] = @p9, [UpdatedAtUtc] = @p10, [UpdatedByUserId] = @p11
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p12 AND [RowVersion] = @p13;
+      INSERT INTO [ShareholderSnapshots] ([Address], [AttendanceEligible], [CreatedAtUtc], [CreatedByUserId], [Email], [FrozenAtUtc], [ImportBatchId], [MeetingId], [NationalIdMasked], [PhoneMasked], [RepresentativeDocumentNo], [RepresentativeName], [ShareQuantity], [ShareholderCode], [ShareholderName], [SnapshotCode], [UpdatedAtUtc], [UpdatedByUserId], [VotingEligible], [VotingWeight])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc]
+      FROM [Meetings] AS [m]
+      WHERE [m].[Id] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [s].[Id], [s].[Address], [s].[AttendanceEligible], [s].[CreatedAtUtc], [s].[CreatedByUserId], [s].[Email], [s].[FrozenAtUtc], [s].[ImportBatchId], [s].[MeetingId], [s].[NationalIdMasked], [s].[PhoneMasked], [s].[RepresentativeDocumentNo], [s].[RepresentativeName], [s].[RowVersion], [s].[ShareQuantity], [s].[ShareholderCode], [s].[ShareholderName], [s].[SnapshotCode], [s].[UpdatedAtUtc], [s].[UpdatedByUserId], [s].[VotingEligible], [s].[VotingWeight]
+      FROM [ShareholderSnapshots] AS [s]
+      WHERE [s].[MeetingId] = @meetingId
+      ORDER BY [s].[ShareholderCode]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [t].[Id], [t].[ApprovedForVoteAtUtc], [t].[CheckinAtUtc], [t].[ConsumedAtUtc], [t].[CreatedAtUtc], [t].[CreatedByUserId], [t].[ExpiresAtUtc], [t].[IssuedAtUtc], [t].[LastAccessAtUtc], [t].[LastAccessIpHash], [t].[LastAccessUserAgentHash], [t].[LastVoteAtUtc], [t].[MeetingId], [t].[RevokedAtUtc], [t].[RevokedBy], [t].[RevokedReason], [t].[RowVersion], [t].[Sid], [t].[SnapshotId], [t].[Status], [t].[TokenHash], [t].[TokenType], [t].[TokenVersion], [t].[UpdatedAtUtc], [t].[UpdatedByUserId]
+      FROM [Tickets] AS [t]
+      WHERE [t].[MeetingId] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int64), @p5='?' (DbType = DateTime2), @p6='?' (DbType = DateTime2), @p7='?' (DbType = DateTime2), @p8='?' (Size = 4000), @p9='?' (Size = 4000), @p10='?' (DbType = DateTime2), @p11='?' (DbType = Int64), @p12='?' (DbType = DateTime2), @p13='?' (DbType = Int64), @p14='?' (Size = 4000), @p15='?' (Size = 450), @p16='?' (DbType = Int64), @p17='?' (DbType = Int32), @p18='?' (Size = 450), @p19='?' (DbType = Int32), @p20='?' (DbType = Int32), @p21='?' (DbType = DateTime2), @p22='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Tickets] ([ApprovedForVoteAtUtc], [CheckinAtUtc], [ConsumedAtUtc], [CreatedAtUtc], [CreatedByUserId], [ExpiresAtUtc], [IssuedAtUtc], [LastAccessAtUtc], [LastAccessIpHash], [LastAccessUserAgentHash], [LastVoteAtUtc], [MeetingId], [RevokedAtUtc], [RevokedBy], [RevokedReason], [Sid], [SnapshotId], [Status], [TokenHash], [TokenType], [TokenVersion], [UpdatedAtUtc], [UpdatedByUserId])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p1='?' (DbType = Int64), @p2='?' (Size = 8) (DbType = Binary), @p0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      UPDATE [Tickets] SET [TokenHash] = @p0
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p1 AND [RowVersion] = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [t].[Id], [t].[ApprovedForVoteAtUtc], [t].[CheckinAtUtc], [t].[ConsumedAtUtc], [t].[CreatedAtUtc], [t].[CreatedByUserId], [t].[ExpiresAtUtc], [t].[IssuedAtUtc], [t].[LastAccessAtUtc], [t].[LastAccessIpHash], [t].[LastAccessUserAgentHash], [t].[LastVoteAtUtc], [t].[MeetingId], [t].[RevokedAtUtc], [t].[RevokedBy], [t].[RevokedReason], [t].[RowVersion], [t].[Sid], [t].[SnapshotId], [t].[Status], [t].[TokenHash], [t].[TokenType], [t].[TokenVersion], [t].[UpdatedAtUtc], [t].[UpdatedByUserId], [s].[Id], [s].[Address], [s].[AttendanceEligible], [s].[CreatedAtUtc], [s].[CreatedByUserId], [s].[Email], [s].[FrozenAtUtc], [s].[ImportBatchId], [s].[MeetingId], [s].[NationalIdMasked], [s].[PhoneMasked], [s].[RepresentativeDocumentNo], [s].[RepresentativeName], [s].[RowVersion], [s].[ShareQuantity], [s].[ShareholderCode], [s].[ShareholderName], [s].[SnapshotCode], [s].[UpdatedAtUtc], [s].[UpdatedByUserId], [s].[VotingEligible], [s].[VotingWeight]
+      FROM [Tickets] AS [t]
+      INNER JOIN [ShareholderSnapshots] AS [s] ON [t].[SnapshotId] = [s].[Id]
+      WHERE [t].[MeetingId] = @meetingId
+      ORDER BY [t].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc]
+      FROM [Meetings] AS [m]
+      WHERE [m].[Id] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p3='?' (DbType = Int64), @p0='?' (DbType = DateTime2), @p4='?' (Size = 8) (DbType = Binary), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      UPDATE [Meetings] SET [CheckinOpenAtUtc] = @p0, [Status] = @p1, [UpdatedAtUtc] = @p2
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p3 AND [RowVersion] = @p4;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@payload_Sid='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [t].[Id], [t].[ApprovedForVoteAtUtc], [t].[CheckinAtUtc], [t].[ConsumedAtUtc], [t].[CreatedAtUtc], [t].[CreatedByUserId], [t].[ExpiresAtUtc], [t].[IssuedAtUtc], [t].[LastAccessAtUtc], [t].[LastAccessIpHash], [t].[LastAccessUserAgentHash], [t].[LastVoteAtUtc], [t].[MeetingId], [t].[RevokedAtUtc], [t].[RevokedBy], [t].[RevokedReason], [t].[RowVersion], [t].[Sid], [t].[SnapshotId], [t].[Status], [t].[TokenHash], [t].[TokenType], [t].[TokenVersion], [t].[UpdatedAtUtc], [t].[UpdatedByUserId], [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc], [s].[Id], [s].[Address], [s].[AttendanceEligible], [s].[CreatedAtUtc], [s].[CreatedByUserId], [s].[Email], [s].[FrozenAtUtc], [s].[ImportBatchId], [s].[MeetingId], [s].[NationalIdMasked], [s].[PhoneMasked], [s].[RepresentativeDocumentNo], [s].[RepresentativeName], [s].[RowVersion], [s].[ShareQuantity], [s].[ShareholderCode], [s].[ShareholderName], [s].[SnapshotCode], [s].[UpdatedAtUtc], [s].[UpdatedByUserId], [s].[VotingEligible], [s].[VotingWeight]
+      FROM [Tickets] AS [t]
+      INNER JOIN [Meetings] AS [m] ON [t].[MeetingId] = [m].[Id]
+      INNER JOIN [ShareholderSnapshots] AS [s] ON [t].[SnapshotId] = [s].[Id]
+      WHERE [t].[Sid] = @payload_Sid
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p3='?' (DbType = Int64), @p0='?' (DbType = DateTime2), @p1='?' (Size = 4000), @p2='?' (Size = 4000), @p4='?' (Size = 8) (DbType = Binary)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      UPDATE [Tickets] SET [LastAccessAtUtc] = @p0, [LastAccessIpHash] = @p1, [LastAccessUserAgentHash] = @p2
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p3 AND [RowVersion] = @p4;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@meeting_Id='?' (DbType = Int64), @snapshot_Id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [c].[Id], [c].[CheckinMethod], [c].[CheckinTimeUtc], [c].[ClientIpHash], [c].[CreatedAtUtc], [c].[CreatedByUserId], [c].[IdempotencyKey], [c].[MeetingId], [c].[ResultCode], [c].[RowVersion], [c].[ScannerDeviceId], [c].[ScannerUserId], [c].[SnapshotId], [c].[TicketId], [c].[UpdatedAtUtc], [c].[UpdatedByUserId], [c].[UserAgentHash]
+      FROM [CheckIns] AS [c]
+      WHERE [c].[MeetingId] = @meeting_Id AND [c].[SnapshotId] = @snapshot_Id
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int64), @p5='?' (Size = 4000), @p6='?' (DbType = Int64), @p7='?' (Size = 4000), @p8='?' (Size = 4000), @p9='?' (DbType = Int64), @p10='?' (DbType = Int64), @p11='?' (DbType = Int64), @p12='?' (DbType = DateTime2), @p13='?' (DbType = Int64), @p14='?' (Size = 4000), @p20='?' (DbType = Int64), @p15='?' (DbType = DateTime2), @p16='?' (DbType = DateTime2), @p21='?' (Size = 8) (DbType = Binary), @p17='?' (DbType = Int32), @p18='?' (DbType = DateTime2), @p19='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [CheckIns] ([CheckinMethod], [CheckinTimeUtc], [ClientIpHash], [CreatedAtUtc], [CreatedByUserId], [IdempotencyKey], [MeetingId], [ResultCode], [ScannerDeviceId], [ScannerUserId], [SnapshotId], [TicketId], [UpdatedAtUtc], [UpdatedByUserId], [UserAgentHash])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+      UPDATE [Tickets] SET [ApprovedForVoteAtUtc] = @p15, [CheckinAtUtc] = @p16, [Status] = @p17, [UpdatedAtUtc] = @p18, [UpdatedByUserId] = @p19
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p20 AND [RowVersion] = @p21;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [c].[SnapshotId]
+      FROM [CheckIns] AS [c]
+      WHERE [c].[MeetingId] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [ShareholderSnapshots] AS [s]
+      WHERE [s].[MeetingId] = @meetingId AND [s].[AttendanceEligible] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([s].[VotingWeight]), 0.0)
+      FROM [ShareholderSnapshots] AS [s]
+      WHERE [s].[MeetingId] = @meetingId AND [s].[AttendanceEligible] = CAST(1 AS bit)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@meetingId='?' (DbType = Int64), @presentSnapshotIds1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT COUNT(*)
+      FROM [ShareholderSnapshots] AS [s]
+      WHERE [s].[MeetingId] = @meetingId AND [s].[Id] = @presentSnapshotIds1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@meetingId='?' (DbType = Int64), @presentSnapshotIds1='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([s].[VotingWeight]), 0.0)
+      FROM [ShareholderSnapshots] AS [s]
+      WHERE [s].[MeetingId] = @meetingId AND [s].[Id] = @presentSnapshotIds1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Int64), @p3='?' (DbType = Int32), @p4='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p5='?' (DbType = Int64), @p6='?' (DbType = Int32), @p7='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p8='?' (Precision = 9) (Scale = 4) (DbType = Decimal), @p9='?' (Precision = 9) (Scale = 4) (DbType = Decimal), @p10='?' (Size = 4000), @p11='?' (DbType = DateTime2), @p12='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [QuorumSnapshots] ([CapturedAtUtc], [CreatedAtUtc], [CreatedByUserId], [EligibleShareholders], [EligibleShares], [MeetingId], [PresentShareholders], [PresentShares], [QuorumPercentByShareholders], [QuorumPercentByShares], [Reason], [UpdatedAtUtc], [UpdatedByUserId])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@meetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc]
+      FROM [Meetings] AS [m]
+      WHERE [m].[Id] = @meetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@meetingId='?' (DbType = Int64), @request_Code='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Resolutions] AS [r]
+              WHERE [r].[MeetingId] = @meetingId AND [r].[Code] = @request_Code) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Boolean), @p1='?' (DbType = DateTime2), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int64), @p5='?' (DbType = Int32), @p6='?' (Size = 4000), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime2), @p9='?' (DbType = Int32), @p10='?' (DbType = Int64), @p11='?' (DbType = Int32), @p12='?' (DbType = DateTime2), @p13='?' (DbType = Int32), @p14='?' (Precision = 5) (Scale = 2) (DbType = Decimal), @p15='?' (Size = 4000), @p16='?' (DbType = DateTime2), @p17='?' (DbType = Int64), @p18='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Resolutions] ([AllowRevote], [ClosedAtUtc], [Code], [CreatedAtUtc], [CreatedByUserId], [DenominatorRule], [Description], [DisplayOrder], [FinalizedAtUtc], [MaxSelections], [MeetingId], [MinSelections], [OpenedAtUtc], [Status], [ThresholdPercent], [Title], [UpdatedAtUtc], [UpdatedByUserId], [VoteType])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p19='?' (Size = 450), @p20='?' (DbType = Boolean), @p21='?' (DbType = Boolean), @p22='?' (DbType = DateTime2), @p23='?' (DbType = Int64), @p24='?' (DbType = Int32), @p25='?' (DbType = Boolean), @p26='?' (Size = 4000), @p27='?' (DbType = Int64), @p28='?' (DbType = DateTime2), @p29='?' (DbType = Int64), @p30='?' (Size = 450), @p31='?' (DbType = Boolean), @p32='?' (DbType = Boolean), @p33='?' (DbType = DateTime2), @p34='?' (DbType = Int64), @p35='?' (DbType = Int32), @p36='?' (DbType = Boolean), @p37='?' (Size = 4000), @p38='?' (DbType = Int64), @p39='?' (DbType = DateTime2), @p40='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [ResolutionOptions] USING (
+      VALUES (@p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, 0),
+      (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, @p40, 1)) AS i ([Code], [CountsAsAbstain], [CountsAsAgainst], [CreatedAtUtc], [CreatedByUserId], [DisplayOrder], [IsActive], [Label], [ResolutionId], [UpdatedAtUtc], [UpdatedByUserId], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([Code], [CountsAsAbstain], [CountsAsAgainst], [CreatedAtUtc], [CreatedByUserId], [DisplayOrder], [IsActive], [Label], [ResolutionId], [UpdatedAtUtc], [UpdatedByUserId])
+      VALUES (i.[Code], i.[CountsAsAbstain], i.[CountsAsAgainst], i.[CreatedAtUtc], i.[CreatedByUserId], i.[DisplayOrder], i.[IsActive], i.[Label], i.[ResolutionId], i.[UpdatedAtUtc], i.[UpdatedByUserId])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion], i._Position;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [s].[Id], [s].[AllowRevote], [s].[ClosedAtUtc], [s].[Code], [s].[CreatedAtUtc], [s].[CreatedByUserId], [s].[DenominatorRule], [s].[Description], [s].[DisplayOrder], [s].[FinalizedAtUtc], [s].[MaxSelections], [s].[MeetingId], [s].[MinSelections], [s].[OpenedAtUtc], [s].[RowVersion], [s].[Status], [s].[ThresholdPercent], [s].[Title], [s].[UpdatedAtUtc], [s].[UpdatedByUserId], [s].[VoteType], [s].[Id0], [s].[CheckinCloseAtUtc], [s].[CheckinOpenAtUtc], [s].[Code0], [s].[CreatedAtUtc0], [s].[CreatedByUserId0], [s].[Description0], [s].[MetadataJson], [s].[Name], [s].[RowVersion0], [s].[ScheduledAtUtc], [s].[SnapshotFrozenAtUtc], [s].[SnapshotImportBatchId], [s].[Status0], [s].[Timezone], [s].[TotalEligibleShareholders], [s].[TotalEligibleShares], [s].[UpdatedAtUtc0], [s].[UpdatedByUserId0], [s].[VotingCloseAtUtc], [s].[VotingOpenAtUtc], [r0].[Id], [r0].[Code], [r0].[CountsAsAbstain], [r0].[CountsAsAgainst], [r0].[CreatedAtUtc], [r0].[CreatedByUserId], [r0].[DisplayOrder], [r0].[IsActive], [r0].[Label], [r0].[ResolutionId], [r0].[RowVersion], [r0].[UpdatedAtUtc], [r0].[UpdatedByUserId]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[AllowRevote], [r].[ClosedAtUtc], [r].[Code], [r].[CreatedAtUtc], [r].[CreatedByUserId], [r].[DenominatorRule], [r].[Description], [r].[DisplayOrder], [r].[FinalizedAtUtc], [r].[MaxSelections], [r].[MeetingId], [r].[MinSelections], [r].[OpenedAtUtc], [r].[RowVersion], [r].[Status], [r].[ThresholdPercent], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedByUserId], [r].[VoteType], [m].[Id] AS [Id0], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code] AS [Code0], [m].[CreatedAtUtc] AS [CreatedAtUtc0], [m].[CreatedByUserId] AS [CreatedByUserId0], [m].[Description] AS [Description0], [m].[MetadataJson], [m].[Name], [m].[RowVersion] AS [RowVersion0], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status] AS [Status0], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc] AS [UpdatedAtUtc0], [m].[UpdatedByUserId] AS [UpdatedByUserId0], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc]
+          FROM [Resolutions] AS [r]
+          INNER JOIN [Meetings] AS [m] ON [r].[MeetingId] = [m].[Id]
+          WHERE [r].[Id] = @resolutionId
+      ) AS [s]
+      LEFT JOIN [ResolutionOptions] AS [r0] ON [s].[Id] = [r0].[ResolutionId]
+      ORDER BY [s].[Id], [s].[Id0], [r0].[DisplayOrder]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p3='?' (DbType = Int64), @p4='?' (Size = 8) (DbType = Binary), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p9='?' (DbType = Int64), @p5='?' (DbType = DateTime2), @p10='?' (Size = 8) (DbType = Binary), @p6='?' (DbType = Int32), @p7='?' (DbType = DateTime2), @p8='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [Meetings] SET [Status] = @p0, [UpdatedAtUtc] = @p1, [VotingOpenAtUtc] = @p2
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p3 AND [RowVersion] = @p4;
+      UPDATE [Resolutions] SET [OpenedAtUtc] = @p5, [Status] = @p6, [UpdatedAtUtc] = @p7, [UpdatedByUserId] = @p8
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p9 AND [RowVersion] = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@payload_Sid='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [t].[Id], [t].[ApprovedForVoteAtUtc], [t].[CheckinAtUtc], [t].[ConsumedAtUtc], [t].[CreatedAtUtc], [t].[CreatedByUserId], [t].[ExpiresAtUtc], [t].[IssuedAtUtc], [t].[LastAccessAtUtc], [t].[LastAccessIpHash], [t].[LastAccessUserAgentHash], [t].[LastVoteAtUtc], [t].[MeetingId], [t].[RevokedAtUtc], [t].[RevokedBy], [t].[RevokedReason], [t].[RowVersion], [t].[Sid], [t].[SnapshotId], [t].[Status], [t].[TokenHash], [t].[TokenType], [t].[TokenVersion], [t].[UpdatedAtUtc], [t].[UpdatedByUserId], [m].[Id], [m].[CheckinCloseAtUtc], [m].[CheckinOpenAtUtc], [m].[Code], [m].[CreatedAtUtc], [m].[CreatedByUserId], [m].[Description], [m].[MetadataJson], [m].[Name], [m].[RowVersion], [m].[ScheduledAtUtc], [m].[SnapshotFrozenAtUtc], [m].[SnapshotImportBatchId], [m].[Status], [m].[Timezone], [m].[TotalEligibleShareholders], [m].[TotalEligibleShares], [m].[UpdatedAtUtc], [m].[UpdatedByUserId], [m].[VotingCloseAtUtc], [m].[VotingOpenAtUtc], [s].[Id], [s].[Address], [s].[AttendanceEligible], [s].[CreatedAtUtc], [s].[CreatedByUserId], [s].[Email], [s].[FrozenAtUtc], [s].[ImportBatchId], [s].[MeetingId], [s].[NationalIdMasked], [s].[PhoneMasked], [s].[RepresentativeDocumentNo], [s].[RepresentativeName], [s].[RowVersion], [s].[ShareQuantity], [s].[ShareholderCode], [s].[ShareholderName], [s].[SnapshotCode], [s].[UpdatedAtUtc], [s].[UpdatedByUserId], [s].[VotingEligible], [s].[VotingWeight]
+      FROM [Tickets] AS [t]
+      INNER JOIN [Meetings] AS [m] ON [t].[MeetingId] = [m].[Id]
+      INNER JOIN [ShareholderSnapshots] AS [s] ON [t].[SnapshotId] = [s].[Id]
+      WHERE [t].[Sid] = @payload_Sid
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Int64), @p0='?' (DbType = DateTime2), @p2='?' (Size = 8) (DbType = Binary)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      UPDATE [Tickets] SET [LastAccessAtUtc] = @p0
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p1 AND [RowVersion] = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@8__locals1_request_ResolutionId='?' (DbType = Int64), @meeting_Id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [r1].[Id], [r1].[AllowRevote], [r1].[ClosedAtUtc], [r1].[Code], [r1].[CreatedAtUtc], [r1].[CreatedByUserId], [r1].[DenominatorRule], [r1].[Description], [r1].[DisplayOrder], [r1].[FinalizedAtUtc], [r1].[MaxSelections], [r1].[MeetingId], [r1].[MinSelections], [r1].[OpenedAtUtc], [r1].[RowVersion], [r1].[Status], [r1].[ThresholdPercent], [r1].[Title], [r1].[UpdatedAtUtc], [r1].[UpdatedByUserId], [r1].[VoteType], [r0].[Id], [r0].[Code], [r0].[CountsAsAbstain], [r0].[CountsAsAgainst], [r0].[CreatedAtUtc], [r0].[CreatedByUserId], [r0].[DisplayOrder], [r0].[IsActive], [r0].[Label], [r0].[ResolutionId], [r0].[RowVersion], [r0].[UpdatedAtUtc], [r0].[UpdatedByUserId]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[AllowRevote], [r].[ClosedAtUtc], [r].[Code], [r].[CreatedAtUtc], [r].[CreatedByUserId], [r].[DenominatorRule], [r].[Description], [r].[DisplayOrder], [r].[FinalizedAtUtc], [r].[MaxSelections], [r].[MeetingId], [r].[MinSelections], [r].[OpenedAtUtc], [r].[RowVersion], [r].[Status], [r].[ThresholdPercent], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedByUserId], [r].[VoteType]
+          FROM [Resolutions] AS [r]
+          WHERE [r].[Id] = @8__locals1_request_ResolutionId AND [r].[MeetingId] = @meeting_Id
+      ) AS [r1]
+      LEFT JOIN [ResolutionOptions] AS [r0] ON [r1].[Id] = [r0].[ResolutionId]
+      ORDER BY [r1].[Id], [r0].[DisplayOrder]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@resolution_Id='?' (DbType = Int64), @snapshot_Id='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [v].[Id], [v].[CreatedAtUtc], [v].[CreatedByUserId], [v].[IdempotencyKey], [v].[MeetingId], [v].[ResolutionId], [v].[RowVersion], [v].[SnapshotId], [v].[Status], [v].[SubmittedAtUtc], [v].[SubmittedByUserId], [v].[SubmittedIpHash], [v].[SubmittedUserAgentHash], [v].[TicketId], [v].[UpdatedAtUtc], [v].[UpdatedByUserId], [v].[VoteRound], [v].[Weight]
+      FROM [Votes] AS [v]
+      WHERE [v].[ResolutionId] = @resolution_Id AND [v].[SnapshotId] = @snapshot_Id
+      ORDER BY [v].[VoteRound] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int64), @p2='?' (Size = 4000), @p3='?' (DbType = Int64), @p4='?' (DbType = Int64), @p5='?' (DbType = Int64), @p6='?' (Size = 4000), @p7='?' (DbType = DateTime2), @p8='?' (DbType = Int64), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = DateTime2), @p13='?' (DbType = Int64), @p14='?' (DbType = Int32), @p15='?' (Precision = 20) (Scale = 4) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Votes] ([CreatedAtUtc], [CreatedByUserId], [IdempotencyKey], [MeetingId], [ResolutionId], [SnapshotId], [Status], [SubmittedAtUtc], [SubmittedByUserId], [SubmittedIpHash], [SubmittedUserAgentHash], [TicketId], [UpdatedAtUtc], [UpdatedByUserId], [VoteRound], [Weight])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p4='?' (DbType = Int64), @p0='?' (DbType = DateTime2), @p5='?' (Size = 8) (DbType = Binary), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime2), @p3='?' (DbType = Int64), @p6='?' (DbType = DateTime2), @p7='?' (DbType = Int64), @p8='?' (DbType = Int64), @p9='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p10='?' (DbType = DateTime2), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [Tickets] SET [LastVoteAtUtc] = @p0, [Status] = @p1, [UpdatedAtUtc] = @p2, [UpdatedByUserId] = @p3
+      OUTPUT INSERTED.[RowVersion]
+      WHERE [Id] = @p4 AND [RowVersion] = @p5;
+      INSERT INTO [VoteSelections] ([CreatedAtUtc], [CreatedByUserId], [ResolutionOptionId], [SelectedWeight], [UpdatedAtUtc], [UpdatedByUserId], [VoteId])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p6, @p7, @p8, @p9, @p10, @p11, @p12);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [r1].[Id], [r1].[AllowRevote], [r1].[ClosedAtUtc], [r1].[Code], [r1].[CreatedAtUtc], [r1].[CreatedByUserId], [r1].[DenominatorRule], [r1].[Description], [r1].[DisplayOrder], [r1].[FinalizedAtUtc], [r1].[MaxSelections], [r1].[MeetingId], [r1].[MinSelections], [r1].[OpenedAtUtc], [r1].[RowVersion], [r1].[Status], [r1].[ThresholdPercent], [r1].[Title], [r1].[UpdatedAtUtc], [r1].[UpdatedByUserId], [r1].[VoteType], [r0].[Id], [r0].[Code], [r0].[CountsAsAbstain], [r0].[CountsAsAgainst], [r0].[CreatedAtUtc], [r0].[CreatedByUserId], [r0].[DisplayOrder], [r0].[IsActive], [r0].[Label], [r0].[ResolutionId], [r0].[RowVersion], [r0].[UpdatedAtUtc], [r0].[UpdatedByUserId]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[AllowRevote], [r].[ClosedAtUtc], [r].[Code], [r].[CreatedAtUtc], [r].[CreatedByUserId], [r].[DenominatorRule], [r].[Description], [r].[DisplayOrder], [r].[FinalizedAtUtc], [r].[MaxSelections], [r].[MeetingId], [r].[MinSelections], [r].[OpenedAtUtc], [r].[RowVersion], [r].[Status], [r].[ThresholdPercent], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedByUserId], [r].[VoteType]
+          FROM [Resolutions] AS [r]
+          WHERE [r].[Id] = @resolutionId
+      ) AS [r1]
+      LEFT JOIN [ResolutionOptions] AS [r0] ON [r1].[Id] = [r0].[ResolutionId]
+      ORDER BY [r1].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [v].[ResolutionOptionId], COUNT(DISTINCT ([v].[VoteId])) AS [VoteCount], COALESCE(SUM([v].[SelectedWeight]), 0.0) AS [AggregatedWeight]
+      FROM [VoteSelections] AS [v]
+      INNER JOIN [Votes] AS [v0] ON [v].[VoteId] = [v0].[Id]
+      WHERE [v0].[ResolutionId] = @resolutionId AND [v0].[Status] = N'VALID'
+      GROUP BY [v].[ResolutionOptionId]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [v].[Id], [v].[AggregatedWeight], [v].[CreatedAtUtc], [v].[CreatedByUserId], [v].[LastUpdatedAtUtc], [v].[MeetingId], [v].[ResolutionId], [v].[ResolutionOptionId], [v].[RowVersion], [v].[UpdatedAtUtc], [v].[UpdatedByUserId], [v].[Version], [v].[VoteCount]
+      FROM [VoteAggregates] AS [v]
+      WHERE [v].[ResolutionId] = @resolutionId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Int64), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Int64), @p5='?' (DbType = Int64), @p6='?' (DbType = Int64), @p7='?' (DbType = DateTime2), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (DbType = Int32), @p11='?' (Precision = 20) (Scale = 4) (DbType = Decimal), @p12='?' (DbType = DateTime2), @p13='?' (DbType = Int64), @p14='?' (DbType = DateTime2), @p15='?' (DbType = Int64), @p16='?' (DbType = Int64), @p17='?' (DbType = Int64), @p18='?' (DbType = DateTime2), @p19='?' (DbType = Int64), @p20='?' (DbType = Int64), @p21='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [VoteAggregates] USING (
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, 0),
+      (@p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, 1)) AS i ([AggregatedWeight], [CreatedAtUtc], [CreatedByUserId], [LastUpdatedAtUtc], [MeetingId], [ResolutionId], [ResolutionOptionId], [UpdatedAtUtc], [UpdatedByUserId], [Version], [VoteCount], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([AggregatedWeight], [CreatedAtUtc], [CreatedByUserId], [LastUpdatedAtUtc], [MeetingId], [ResolutionId], [ResolutionOptionId], [UpdatedAtUtc], [UpdatedByUserId], [Version], [VoteCount])
+      VALUES (i.[AggregatedWeight], i.[CreatedAtUtc], i.[CreatedByUserId], i.[LastUpdatedAtUtc], i.[MeetingId], i.[ResolutionId], i.[ResolutionOptionId], i.[UpdatedAtUtc], i.[UpdatedByUserId], i.[Version], i.[VoteCount])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion], i._Position;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 450), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (Size = 450), @p6='?' (Size = 450), @p7='?' (Size = 4000), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (Size = 4000), @p11='?' (DbType = Int64), @p12='?' (DbType = Int64), @p13='?' (Size = 4000), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AuditLogs] ([Action], [ClientIpHash], [CorrelationId], [CreatedAtUtc], [DetailsJson], [EntityId], [EntityType], [IdempotencyKey], [MeetingId], [ResolutionId], [Result], [SnapshotId], [TicketId], [UserAgentHash], [UserId])
+      OUTPUT INSERTED.[Id]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [r1].[Id], [r1].[AllowRevote], [r1].[ClosedAtUtc], [r1].[Code], [r1].[CreatedAtUtc], [r1].[CreatedByUserId], [r1].[DenominatorRule], [r1].[Description], [r1].[DisplayOrder], [r1].[FinalizedAtUtc], [r1].[MaxSelections], [r1].[MeetingId], [r1].[MinSelections], [r1].[OpenedAtUtc], [r1].[RowVersion], [r1].[Status], [r1].[ThresholdPercent], [r1].[Title], [r1].[UpdatedAtUtc], [r1].[UpdatedByUserId], [r1].[VoteType], [r0].[Id], [r0].[Code], [r0].[CountsAsAbstain], [r0].[CountsAsAgainst], [r0].[CreatedAtUtc], [r0].[CreatedByUserId], [r0].[DisplayOrder], [r0].[IsActive], [r0].[Label], [r0].[ResolutionId], [r0].[RowVersion], [r0].[UpdatedAtUtc], [r0].[UpdatedByUserId]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[AllowRevote], [r].[ClosedAtUtc], [r].[Code], [r].[CreatedAtUtc], [r].[CreatedByUserId], [r].[DenominatorRule], [r].[Description], [r].[DisplayOrder], [r].[FinalizedAtUtc], [r].[MaxSelections], [r].[MeetingId], [r].[MinSelections], [r].[OpenedAtUtc], [r].[RowVersion], [r].[Status], [r].[ThresholdPercent], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedByUserId], [r].[VoteType]
+          FROM [Resolutions] AS [r]
+          WHERE [r].[Id] = @resolutionId
+      ) AS [r1]
+      LEFT JOIN [ResolutionOptions] AS [r0] ON [r1].[Id] = [r0].[ResolutionId]
+      ORDER BY [r1].[Id], [r0].[DisplayOrder]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [v].[Id], [v].[AggregatedWeight], [v].[CreatedAtUtc], [v].[CreatedByUserId], [v].[LastUpdatedAtUtc], [v].[MeetingId], [v].[ResolutionId], [v].[ResolutionOptionId], [v].[RowVersion], [v].[UpdatedAtUtc], [v].[UpdatedByUserId], [v].[Version], [v].[VoteCount]
+      FROM [VoteAggregates] AS [v]
+      WHERE [v].[ResolutionId] = @resolutionId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@resolution_MeetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([s].[VotingWeight]), 0.0)
+      FROM [CheckIns] AS [c]
+      INNER JOIN [ShareholderSnapshots] AS [s] ON [c].[SnapshotId] = [s].[Id]
+      WHERE [c].[MeetingId] = @resolution_MeetingId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [r1].[Id], [r1].[AllowRevote], [r1].[ClosedAtUtc], [r1].[Code], [r1].[CreatedAtUtc], [r1].[CreatedByUserId], [r1].[DenominatorRule], [r1].[Description], [r1].[DisplayOrder], [r1].[FinalizedAtUtc], [r1].[MaxSelections], [r1].[MeetingId], [r1].[MinSelections], [r1].[OpenedAtUtc], [r1].[RowVersion], [r1].[Status], [r1].[ThresholdPercent], [r1].[Title], [r1].[UpdatedAtUtc], [r1].[UpdatedByUserId], [r1].[VoteType], [r0].[Id], [r0].[Code], [r0].[CountsAsAbstain], [r0].[CountsAsAgainst], [r0].[CreatedAtUtc], [r0].[CreatedByUserId], [r0].[DisplayOrder], [r0].[IsActive], [r0].[Label], [r0].[ResolutionId], [r0].[RowVersion], [r0].[UpdatedAtUtc], [r0].[UpdatedByUserId]
+      FROM (
+          SELECT TOP(2) [r].[Id], [r].[AllowRevote], [r].[ClosedAtUtc], [r].[Code], [r].[CreatedAtUtc], [r].[CreatedByUserId], [r].[DenominatorRule], [r].[Description], [r].[DisplayOrder], [r].[FinalizedAtUtc], [r].[MaxSelections], [r].[MeetingId], [r].[MinSelections], [r].[OpenedAtUtc], [r].[RowVersion], [r].[Status], [r].[ThresholdPercent], [r].[Title], [r].[UpdatedAtUtc], [r].[UpdatedByUserId], [r].[VoteType]
+          FROM [Resolutions] AS [r]
+          WHERE [r].[Id] = @resolutionId
+      ) AS [r1]
+      LEFT JOIN [ResolutionOptions] AS [r0] ON [r1].[Id] = [r0].[ResolutionId]
+      ORDER BY [r1].[Id], [r0].[DisplayOrder]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@resolutionId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT [v].[Id], [v].[AggregatedWeight], [v].[CreatedAtUtc], [v].[CreatedByUserId], [v].[LastUpdatedAtUtc], [v].[MeetingId], [v].[ResolutionId], [v].[ResolutionOptionId], [v].[RowVersion], [v].[UpdatedAtUtc], [v].[UpdatedByUserId], [v].[Version], [v].[VoteCount]
+      FROM [VoteAggregates] AS [v]
+      WHERE [v].[ResolutionId] = @resolutionId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@resolution_MeetingId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([s].[VotingWeight]), 0.0)
+      FROM [CheckIns] AS [c]
+      INNER JOIN [ShareholderSnapshots] AS [s] ON [c].[SnapshotId] = [s].[Id]
+      WHERE [c].[MeetingId] = @resolution_MeetingId

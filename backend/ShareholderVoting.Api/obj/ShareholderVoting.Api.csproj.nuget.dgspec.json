@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj": {}
+    "D:\\LONG\\Project\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj": {}
   },
   "projects": {
-    "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj": {
+    "D:\\LONG\\Project\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj",
+        "projectUniqueName": "D:\\LONG\\Project\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj",
         "projectName": "ShareholderVoting.Api",
-        "projectPath": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj",
+        "projectPath": "D:\\LONG\\Project\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\obj\\",
+        "outputPath": "D:\\LONG\\Project\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -55,9 +55,49 @@
               "target": "Package",
               "version": "[2.1.35, )"
             },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.AspNetCore.SignalR.StackExchangeRedis": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
             "Microsoft.Data.SqlClient": {
               "target": "Package",
-              "version": "[5.2.2, )"
+              "version": "[6.1.1, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.Extensions.Caching.StackExchangeRedis": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[7.3.1, )"
             }
           },
           "imports": [

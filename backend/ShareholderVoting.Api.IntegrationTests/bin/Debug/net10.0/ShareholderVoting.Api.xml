@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ShareholderVoting.Api</name>
+    </assembly>
+    <members>
+        <member name="T:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.InitialAgmCore_FromDmCodong.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ShareholderVoting.Api.Migrations.AddProxyWorkflowAndHealth.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

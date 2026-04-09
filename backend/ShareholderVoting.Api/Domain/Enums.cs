@@ -63,7 +63,9 @@ public enum AuditAction
     VoteSuperseded = 14,
     ExportGenerated = 15,
     NotificationSent = 16,
-    NotificationFailed = 17
+    NotificationFailed = 17,
+    ProxyGranted = 18,
+    ProxyRevoked = 19
 }
 
 public enum UserRole
@@ -88,4 +90,19 @@ public enum ImportBatchStatus
     Imported = 1,
     Frozen = 2,
     Failed = 3
+}
+
+public enum ProxyAuthorizationStatus
+{
+    Draft = 0,
+    Active = 1,
+    Revoked = 2,
+    Expired = 3
+}
+
+public enum ProxyScope
+{
+    AttendanceAndVote = 0,
+    AttendanceOnly = 1,
+    VoteOnly = 2
 }

@@ -30,7 +30,8 @@ public sealed record CheckinResponse(
     string ShareholderName,
     decimal Shares,
     DateTime CheckedInAtUtc,
-    QuorumDto Quorum);
+    QuorumDto Quorum,
+    ProxyUsageDto? Proxy);
 
 public sealed record RecentCheckinDto(
     string ShareholderCode,

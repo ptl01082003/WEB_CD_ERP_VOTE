@@ -54,4 +54,5 @@ public sealed record PortalAccessResponse(
     PortalMeetingDto Meeting,
     PortalTicketDto Ticket,
     PortalShareholderDto Shareholder,
-    int OpenResolutionCount);
+    int OpenResolutionCount,
+    ProxyUsageDto? Proxy);

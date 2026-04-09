@@ -17,7 +17,7 @@ namespace ShareholderVoting.Api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.5")
+                .HasAnnotation("ProductVersion", "10.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -466,6 +466,92 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasIndex("MeetingId", "Channel", "Status");
 
                     b.ToTable("NotificationLogs");
+                });
+
+            modelBuilder.Entity("ShareholderVoting.Api.Domain.ProxyAuthorization", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("ApprovedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("ApprovedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("CreatedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DelegateEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DelegateName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DelegateNationalIdMasked")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DelegatePhoneMasked")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("EffectiveFromUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("EffectiveToUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("GrantorSnapshotId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("MeetingId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("RevokedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("RevokedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RevokedReason")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<int>("Scope")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("UpdatedByUserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GrantorSnapshotId");
+
+                    b.HasIndex("MeetingId", "GrantorSnapshotId", "Status");
+
+                    b.HasIndex("MeetingId", "Status", "EffectiveFromUtc");
+
+                    b.ToTable("ProxyAuthorizations");
                 });
 
             modelBuilder.Entity("ShareholderVoting.Api.Domain.QuorumSnapshot", b =>
@@ -1105,19 +1191,19 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
                         .WithMany("CheckIns")
                         .HasForeignKey("MeetingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ShareholderVoting.Api.Domain.ShareholderSnapshot", "Snapshot")
                         .WithMany("CheckIns")
                         .HasForeignKey("SnapshotId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ShareholderVoting.Api.Domain.Ticket", "Ticket")
                         .WithMany()
                         .HasForeignKey("TicketId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Meeting");
@@ -1132,7 +1218,7 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
                         .WithMany("ImportBatches")
                         .HasForeignKey("MeetingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Meeting");
@@ -1149,12 +1235,31 @@ namespace ShareholderVoting.Api.Migrations
                     b.Navigation("ImportBatch");
                 });
 
+            modelBuilder.Entity("ShareholderVoting.Api.Domain.ProxyAuthorization", b =>
+                {
+                    b.HasOne("ShareholderVoting.Api.Domain.ShareholderSnapshot", "GrantorSnapshot")
+                        .WithMany("ProxyAuthorizations")
+                        .HasForeignKey("GrantorSnapshotId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
+                        .WithMany("ProxyAuthorizations")
+                        .HasForeignKey("MeetingId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("GrantorSnapshot");
+
+                    b.Navigation("Meeting");
+                });
+
             modelBuilder.Entity("ShareholderVoting.Api.Domain.QuorumSnapshot", b =>
                 {
                     b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
                         .WithMany("QuorumSnapshots")
                         .HasForeignKey("MeetingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Meeting");
@@ -1165,7 +1270,7 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
                         .WithMany("Resolutions")
                         .HasForeignKey("MeetingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Meeting");
@@ -1176,7 +1281,7 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.Resolution", "Resolution")
                         .WithMany("Options")
                         .HasForeignKey("ResolutionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Resolution");
@@ -1187,13 +1292,13 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.ImportBatch", "ImportBatch")
                         .WithMany()
                         .HasForeignKey("ImportBatchId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
                         .WithMany("ShareholderSnapshots")
                         .HasForeignKey("MeetingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("ImportBatch");
@@ -1206,13 +1311,13 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.Meeting", "Meeting")
                         .WithMany("Tickets")
                         .HasForeignKey("MeetingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ShareholderVoting.Api.Domain.ShareholderSnapshot", "Snapshot")
                         .WithMany("Tickets")
                         .HasForeignKey("SnapshotId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Meeting");
@@ -1225,13 +1330,13 @@ namespace ShareholderVoting.Api.Migrations
                     b.HasOne("ShareholderVoting.Api.Domain.ResolutionOption", "ResolutionOption")
                         .WithMany()
                         .HasForeignKey("ResolutionOptionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ShareholderVoting.Api.Domain.Vote", "Vote")
                         .WithMany("Selections")
                         .HasForeignKey("VoteId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("ResolutionOption");
@@ -1250,6 +1355,8 @@ namespace ShareholderVoting.Api.Migrations
 
                     b.Navigation("ImportBatches");
 
+                    b.Navigation("ProxyAuthorizations");
+
                     b.Navigation("QuorumSnapshots");
 
                     b.Navigation("Resolutions");
@@ -1267,6 +1374,8 @@ namespace ShareholderVoting.Api.Migrations
             modelBuilder.Entity("ShareholderVoting.Api.Domain.ShareholderSnapshot", b =>
                 {
                     b.Navigation("CheckIns");
+
+                    b.Navigation("ProxyAuthorizations");
 
                     b.Navigation("Tickets");
                 });

@@ -12,7 +12,10 @@ public sealed class CheckinService(
     AuditService auditService,
     QuorumService quorumService,
     SignalRService signalRService,
-    IdempotencyService idempotencyService)
+    IdempotencyService idempotencyService,
+    WorkflowPolicyService workflowPolicyService,
+    ProxyAuthorizationService proxyAuthorizationService,
+    DistributedLockService distributedLockService)
 {
     public async Task<CheckinResponse> CheckinAsync(CheckinRequest request, RequestMetadata metadata, CancellationToken cancellationToken)
     {
@@ -39,6 +42,7 @@ public sealed class CheckinService(
         var ticket = await ticketService.ResolveActiveTicketForCheckinAsync(request.Token, metadata, cancellationToken);
         var meeting = ticket.Meeting ?? throw new AppException("MEETING_NOT_FOUND", "Meeting not found.", StatusCodes.Status404NotFound);
         var snapshot = ticket.Snapshot ?? throw new AppException("SNAPSHOT_NOT_FOUND", "Snapshot not found.", StatusCodes.Status404NotFound);
+        var proxy = await proxyAuthorizationService.GetActiveUsageAsync(meeting.Id, snapshot.Id, cancellationToken);
 
         if (meeting.Status != MeetingStatus.CheckinOpen)
         {
@@ -48,6 +52,17 @@ public sealed class CheckinService(
         if (!snapshot.AttendanceEligible)
         {
             throw new AppException("NOT_ELIGIBLE_FOR_ATTENDANCE", "Shareholder is not eligible for attendance.", StatusCodes.Status409Conflict);
+        }
+
+        await proxyAuthorizationService.EnsureAttendanceAllowedAsync(meeting.Id, snapshot.Id, cancellationToken);
+
+        await using var lease = await distributedLockService.TryAcquireAsync(
+            $"lock:checkin:{meeting.Id}:{snapshot.Id}",
+            TimeSpan.FromSeconds(15),
+            cancellationToken);
+        if (lease is null)
+        {
+            throw new AppException("CHECKIN_CONCURRENT_REQUEST", "Another check-in request is processing for this shareholder.", StatusCodes.Status409Conflict);
         }
 
         var existing = await dbContext.CheckIns
@@ -66,7 +81,8 @@ public sealed class CheckinService(
                 snapshot.ShareholderName,
                 snapshot.VotingWeight,
                 existing.CheckinTimeUtc,
-                duplicateQuorum);
+                duplicateQuorum,
+                proxy);
 
             await auditService.WriteAsync(
                 AuditAction.CheckinDuplicate,
@@ -111,6 +127,7 @@ public sealed class CheckinService(
 
             dbContext.CheckIns.Add(checkIn);
 
+            workflowPolicyService.EnsureTicketTransitionAllowed(ticket.Status, TicketStatus.ApprovedForVote);
             ticket.CheckinAtUtc = checkIn.CheckinTimeUtc;
             ticket.ApprovedForVoteAtUtc = checkIn.CheckinTimeUtc;
             ticket.Status = TicketStatus.ApprovedForVote;
@@ -157,7 +174,8 @@ public sealed class CheckinService(
                     quorumSnapshot.PresentShares,
                     quorumSnapshot.EligibleShares,
                     quorumSnapshot.QuorumPercentByShareholders,
-                    quorumSnapshot.QuorumPercentByShares));
+                    quorumSnapshot.QuorumPercentByShares),
+                proxy);
 
             await signalRService.PublishCheckinAsync(meeting.Id, response, cancellationToken);
             await signalRService.PublishQuorumAsync(meeting.Id, response.Quorum, cancellationToken);
@@ -187,7 +205,8 @@ public sealed class CheckinService(
                 snapshot.ShareholderName,
                 snapshot.VotingWeight,
                 duplicate.CheckinTimeUtc,
-                quorum);
+                quorum,
+                proxy);
         }
     }
 }

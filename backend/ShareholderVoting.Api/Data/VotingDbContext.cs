@@ -20,6 +20,7 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
     public DbSet<QuorumSnapshot> QuorumSnapshots => Set<QuorumSnapshot>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
+    public DbSet<ProxyAuthorization> ProxyAuthorizations => Set<ProxyAuthorization>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -38,7 +39,7 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<ImportBatch>(entity =>
         {
-            entity.HasOne(x => x.Meeting).WithMany(x => x.ImportBatches).HasForeignKey(x => x.MeetingId);
+            entity.HasOne(x => x.Meeting).WithMany(x => x.ImportBatches).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
             entity.Property(x => x.RowVersion).IsRowVersion();
         });
 
@@ -52,8 +53,8 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<ShareholderSnapshot>(entity =>
         {
-            entity.HasOne(x => x.Meeting).WithMany(x => x.ShareholderSnapshots).HasForeignKey(x => x.MeetingId);
-            entity.HasOne(x => x.ImportBatch).WithMany().HasForeignKey(x => x.ImportBatchId);
+            entity.HasOne(x => x.Meeting).WithMany(x => x.ShareholderSnapshots).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(x => x.ImportBatch).WithMany().HasForeignKey(x => x.ImportBatchId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => new { x.MeetingId, x.ShareholderCode }).IsUnique();
             entity.HasIndex(x => new { x.MeetingId, x.VotingEligible });
             entity.Property(x => x.ShareQuantity).HasPrecision(20, 4);
@@ -63,8 +64,8 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<Ticket>(entity =>
         {
-            entity.HasOne(x => x.Meeting).WithMany(x => x.Tickets).HasForeignKey(x => x.MeetingId);
-            entity.HasOne(x => x.Snapshot).WithMany(x => x.Tickets).HasForeignKey(x => x.SnapshotId);
+            entity.HasOne(x => x.Meeting).WithMany(x => x.Tickets).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(x => x.Snapshot).WithMany(x => x.Tickets).HasForeignKey(x => x.SnapshotId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => x.Sid).IsUnique();
             entity.HasIndex(x => x.TokenHash).IsUnique();
             entity.HasIndex(x => new { x.MeetingId, x.SnapshotId, x.Status });
@@ -74,9 +75,9 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<CheckIn>(entity =>
         {
-            entity.HasOne(x => x.Meeting).WithMany(x => x.CheckIns).HasForeignKey(x => x.MeetingId);
-            entity.HasOne(x => x.Snapshot).WithMany(x => x.CheckIns).HasForeignKey(x => x.SnapshotId);
-            entity.HasOne(x => x.Ticket).WithMany().HasForeignKey(x => x.TicketId);
+            entity.HasOne(x => x.Meeting).WithMany(x => x.CheckIns).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(x => x.Snapshot).WithMany(x => x.CheckIns).HasForeignKey(x => x.SnapshotId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(x => x.Ticket).WithMany().HasForeignKey(x => x.TicketId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => new { x.MeetingId, x.SnapshotId }).IsUnique();
             entity.HasIndex(x => new { x.MeetingId, x.TicketId }).IsUnique();
             entity.Property(x => x.RowVersion).IsRowVersion();
@@ -84,7 +85,7 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<Resolution>(entity =>
         {
-            entity.HasOne(x => x.Meeting).WithMany(x => x.Resolutions).HasForeignKey(x => x.MeetingId);
+            entity.HasOne(x => x.Meeting).WithMany(x => x.Resolutions).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => new { x.MeetingId, x.Code }).IsUnique();
             entity.Property(x => x.ThresholdPercent).HasPrecision(5, 2);
             entity.Property(x => x.RowVersion).IsRowVersion();
@@ -92,7 +93,7 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<ResolutionOption>(entity =>
         {
-            entity.HasOne(x => x.Resolution).WithMany(x => x.Options).HasForeignKey(x => x.ResolutionId);
+            entity.HasOne(x => x.Resolution).WithMany(x => x.Options).HasForeignKey(x => x.ResolutionId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => new { x.ResolutionId, x.Code }).IsUnique();
             entity.Property(x => x.RowVersion).IsRowVersion();
         });
@@ -107,8 +108,8 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<VoteSelection>(entity =>
         {
-            entity.HasOne(x => x.Vote).WithMany(x => x.Selections).HasForeignKey(x => x.VoteId);
-            entity.HasOne(x => x.ResolutionOption).WithMany().HasForeignKey(x => x.ResolutionOptionId);
+            entity.HasOne(x => x.Vote).WithMany(x => x.Selections).HasForeignKey(x => x.VoteId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(x => x.ResolutionOption).WithMany().HasForeignKey(x => x.ResolutionOptionId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => new { x.VoteId, x.ResolutionOptionId }).IsUnique();
             entity.Property(x => x.SelectedWeight).HasPrecision(20, 4);
             entity.Property(x => x.RowVersion).IsRowVersion();
@@ -123,7 +124,7 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
 
         modelBuilder.Entity<QuorumSnapshot>(entity =>
         {
-            entity.HasOne(x => x.Meeting).WithMany(x => x.QuorumSnapshots).HasForeignKey(x => x.MeetingId);
+            entity.HasOne(x => x.Meeting).WithMany(x => x.QuorumSnapshots).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
             entity.HasIndex(x => new { x.MeetingId, x.CapturedAtUtc });
             entity.Property(x => x.PresentShares).HasPrecision(20, 4);
             entity.Property(x => x.EligibleShares).HasPrecision(20, 4);
@@ -142,6 +143,15 @@ public sealed class VotingDbContext(DbContextOptions<VotingDbContext> options) :
         modelBuilder.Entity<NotificationLog>(entity =>
         {
             entity.HasIndex(x => new { x.MeetingId, x.Channel, x.Status });
+            entity.Property(x => x.RowVersion).IsRowVersion();
+        });
+
+        modelBuilder.Entity<ProxyAuthorization>(entity =>
+        {
+            entity.HasOne(x => x.Meeting).WithMany(x => x.ProxyAuthorizations).HasForeignKey(x => x.MeetingId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasOne(x => x.GrantorSnapshot).WithMany(x => x.ProxyAuthorizations).HasForeignKey(x => x.GrantorSnapshotId).OnDelete(DeleteBehavior.NoAction);
+            entity.HasIndex(x => new { x.MeetingId, x.GrantorSnapshotId, x.Status });
+            entity.HasIndex(x => new { x.MeetingId, x.Status, x.EffectiveFromUtc });
             entity.Property(x => x.RowVersion).IsRowVersion();
         });
     }

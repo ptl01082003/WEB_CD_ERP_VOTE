@@ -3,7 +3,7 @@ using System.Text;
 using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Options;
-using ShareholderVoting.Api.Contracts;
+using ShareholderVoting.Api.Contracts.Legacy;
 using ShareholderVoting.Api.Models;
 
 namespace ShareholderVoting.Api.Data;

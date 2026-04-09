@@ -1,0 +1,496 @@
+Using launch settings from D:\LONG\Project\WEB_CD_ERP_VOTE\backend\ShareholderVoting.Api\Properties\launchSettings.json...
+Building...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @result int;
+      EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+      SELECT @result
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+      BEGIN
+          CREATE TABLE [__EFMigrationsHistory] (
+              [MigrationId] nvarchar(150) NOT NULL,
+              [ProductVersion] nvarchar(32) NOT NULL,
+              CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+          );
+      END;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20260403083902_InitialAgmCore_FromDmCodong'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AuditLogs] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NULL,
+          [UserId] bigint NULL,
+          [SnapshotId] bigint NULL,
+          [TicketId] bigint NULL,
+          [ResolutionId] bigint NULL,
+          [EntityType] nvarchar(450) NOT NULL,
+          [EntityId] nvarchar(450) NOT NULL,
+          [Action] int NOT NULL,
+          [Result] nvarchar(max) NOT NULL,
+          [CorrelationId] nvarchar(450) NOT NULL,
+          [IdempotencyKey] nvarchar(max) NULL,
+          [ClientIpHash] nvarchar(max) NULL,
+          [UserAgentHash] nvarchar(max) NULL,
+          [DetailsJson] nvarchar(max) NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          CONSTRAINT [PK_AuditLogs] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Meetings] (
+          [Id] bigint NOT NULL IDENTITY,
+          [Code] nvarchar(450) NOT NULL,
+          [Name] nvarchar(max) NOT NULL,
+          [Description] nvarchar(max) NULL,
+          [ScheduledAtUtc] datetime2 NOT NULL,
+          [Timezone] nvarchar(max) NOT NULL,
+          [Status] int NOT NULL,
+          [CheckinOpenAtUtc] datetime2 NULL,
+          [CheckinCloseAtUtc] datetime2 NULL,
+          [VotingOpenAtUtc] datetime2 NULL,
+          [VotingCloseAtUtc] datetime2 NULL,
+          [SnapshotFrozenAtUtc] datetime2 NULL,
+          [SnapshotImportBatchId] bigint NULL,
+          [TotalEligibleShares] decimal(20,4) NOT NULL,
+          [TotalEligibleShareholders] int NOT NULL,
+          [MetadataJson] nvarchar(max) NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_Meetings] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [NotificationLogs] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [SnapshotId] bigint NOT NULL,
+          [TicketId] bigint NOT NULL,
+          [Channel] nvarchar(450) NOT NULL,
+          [RecipientMasked] nvarchar(max) NOT NULL,
+          [TemplateCode] nvarchar(max) NOT NULL,
+          [Status] nvarchar(450) NOT NULL,
+          [ProviderMessageId] nvarchar(max) NULL,
+          [SentAtUtc] datetime2 NULL,
+          [FailureReason] nvarchar(max) NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_NotificationLogs] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Users] (
+          [Id] bigint NOT NULL IDENTITY,
+          [Username] nvarchar(450) NOT NULL,
+          [PasswordHash] nvarchar(max) NOT NULL,
+          [DisplayName] nvarchar(max) NOT NULL,
+          [Email] nvarchar(max) NULL,
+          [Role] int NOT NULL,
+          [IsActive] bit NOT NULL,
+          [LastLoginAtUtc] datetime2 NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_Users] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [VoteAggregates] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [ResolutionId] bigint NOT NULL,
+          [ResolutionOptionId] bigint NOT NULL,
+          [VoteCount] int NOT NULL,
+          [AggregatedWeight] decimal(20,4) NOT NULL,
+          [LastUpdatedAtUtc] datetime2 NOT NULL,
+          [Version] bigint NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_VoteAggregates] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Votes] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [ResolutionId] bigint NOT NULL,
+          [SnapshotId] bigint NOT NULL,
+          [TicketId] bigint NOT NULL,
+          [VoteRound] int NOT NULL,
+          [Weight] decimal(20,4) NOT NULL,
+          [Status] nvarchar(max) NOT NULL,
+          [SubmittedAtUtc] datetime2 NOT NULL,
+          [SubmittedIpHash] nvarchar(max) NULL,
+          [SubmittedUserAgentHash] nvarchar(max) NULL,
+          [IdempotencyKey] nvarchar(max) NULL,
+          [SubmittedByUserId] bigint NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_Votes] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [ImportBatches] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [SourceType] nvarchar(max) NOT NULL,
+          [SourceFileName] nvarchar(max) NOT NULL,
+          [SourceChecksum] nvarchar(max) NOT NULL,
+          [ImportedAtUtc] datetime2 NOT NULL,
+          [ImportedBy] bigint NULL,
+          [Status] int NOT NULL,
+          [TotalRows] int NOT NULL,
+          [ValidRows] int NOT NULL,
+          [InvalidRows] int NOT NULL,
+          [RawStoragePath] nvarchar(max) NULL,
+          [ErrorSummary] nvarchar(max) NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_ImportBatches] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_ImportBatches_Meetings_MeetingId] FOREIGN KEY ([MeetingId]) REFERENCES [Meetings] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [QuorumSnapshots] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [CapturedAtUtc] datetime2 NOT NULL,
+          [Reason] nvarchar(max) NOT NULL,
+          [PresentShareholders] int NOT NULL,
+          [PresentShares] decimal(20,4) NOT NULL,
+          [EligibleShareholders] int NOT NULL,
+          [EligibleShares] decimal(20,4) NOT NULL,
+          [QuorumPercentByShareholders] decimal(9,4) NOT NULL,
+          [QuorumPercentByShares] decimal(9,4) NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_QuorumSnapshots] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_QuorumSnapshots_Meetings_MeetingId] FOREIGN KEY ([MeetingId]) REFERENCES [Meetings] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Resolutions] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [Code] nvarchar(450) NOT NULL,
+          [Title] nvarchar(max) NOT NULL,
+          [Description] nvarchar(max) NULL,
+          [DisplayOrder] int NOT NULL,
+          [Status] int NOT NULL,
+          [VoteType] int NOT NULL,
+          [MinSelections] int NULL,
+          [MaxSelections] int NULL,
+          [ThresholdPercent] decimal(5,2) NULL,
+          [DenominatorRule] int NOT NULL,
+          [AllowRevote] bit NOT NULL,
+          [OpenedAtUtc] datetime2 NULL,
+          [ClosedAtUtc] datetime2 NULL,
+          [FinalizedAtUtc] datetime2 NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_Resolutions] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Resolutions_Meetings_MeetingId] FOREIGN KEY ([MeetingId]) REFERENCES [Meetings] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [ImportBatchRows] (
+          [Id] bigint NOT NULL IDENTITY,
+          [ImportBatchId] bigint NOT NULL,
+          [ShareholderCode] nvarchar(max) NOT NULL,
+          [ShareholderName] nvarchar(max) NOT NULL,
+          [Email] nvarchar(max) NULL,
+          [Phone] nvarchar(max) NULL,
+          [Address] nvarchar(max) NULL,
+          [ShareQuantity] decimal(20,4) NOT NULL,
+          [VotingWeight] decimal(20,4) NOT NULL,
+          [AttendanceEligible] bit NOT NULL,
+          [VotingEligible] bit NOT NULL,
+          [RepresentativeName] nvarchar(max) NULL,
+          [RepresentativeDocumentNo] nvarchar(max) NULL,
+          [IsValid] bit NOT NULL,
+          [ValidationErrors] nvarchar(max) NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_ImportBatchRows] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_ImportBatchRows_ImportBatches_ImportBatchId] FOREIGN KEY ([ImportBatchId]) REFERENCES [ImportBatches] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [ShareholderSnapshots] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [ImportBatchId] bigint NOT NULL,
+          [SnapshotCode] nvarchar(max) NOT NULL,
+          [ShareholderCode] nvarchar(450) NOT NULL,
+          [ShareholderName] nvarchar(max) NOT NULL,
+          [NationalIdMasked] nvarchar(max) NULL,
+          [Email] nvarchar(max) NULL,
+          [PhoneMasked] nvarchar(max) NULL,
+          [Address] nvarchar(max) NULL,
+          [ShareQuantity] decimal(20,4) NOT NULL,
+          [VotingWeight] decimal(20,4) NOT NULL,
+          [AttendanceEligible] bit NOT NULL,
+          [VotingEligible] bit NOT NULL,
+          [RepresentativeName] nvarchar(max) NULL,
+          [RepresentativeDocumentNo] nvarchar(max) NULL,
+          [FrozenAtUtc] datetime2 NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_ShareholderSnapshots] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_ShareholderSnapshots_ImportBatches_ImportBatchId] FOREIGN KEY ([ImportBatchId]) REFERENCES [ImportBatches] ([Id]),
+          CONSTRAINT [FK_ShareholderSnapshots_Meetings_MeetingId] FOREIGN KEY ([MeetingId]) REFERENCES [Meetings] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [ResolutionOptions] (
+          [Id] bigint NOT NULL IDENTITY,
+          [ResolutionId] bigint NOT NULL,
+          [Code] nvarchar(450) NOT NULL,
+          [Label] nvarchar(max) NOT NULL,
+          [DisplayOrder] int NOT NULL,
+          [IsActive] bit NOT NULL,
+          [CountsAsAbstain] bit NOT NULL,
+          [CountsAsAgainst] bit NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_ResolutionOptions] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_ResolutionOptions_Resolutions_ResolutionId] FOREIGN KEY ([ResolutionId]) REFERENCES [Resolutions] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Tickets] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [SnapshotId] bigint NOT NULL,
+          [Sid] nvarchar(450) NOT NULL,
+          [TokenHash] nvarchar(450) NOT NULL,
+          [TokenVersion] int NOT NULL,
+          [TokenType] int NOT NULL,
+          [Status] int NOT NULL,
+          [IssuedAtUtc] datetime2 NOT NULL,
+          [ExpiresAtUtc] datetime2 NOT NULL,
+          [RevokedAtUtc] datetime2 NULL,
+          [RevokedBy] bigint NULL,
+          [RevokedReason] nvarchar(max) NULL,
+          [LastAccessAtUtc] datetime2 NULL,
+          [LastAccessIpHash] nvarchar(max) NULL,
+          [LastAccessUserAgentHash] nvarchar(max) NULL,
+          [CheckinAtUtc] datetime2 NULL,
+          [ApprovedForVoteAtUtc] datetime2 NULL,
+          [LastVoteAtUtc] datetime2 NULL,
+          [ConsumedAtUtc] datetime2 NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_Tickets] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Tickets_Meetings_MeetingId] FOREIGN KEY ([MeetingId]) REFERENCES [Meetings] ([Id]),
+          CONSTRAINT [FK_Tickets_ShareholderSnapshots_SnapshotId] FOREIGN KEY ([SnapshotId]) REFERENCES [ShareholderSnapshots] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [VoteSelections] (
+          [Id] bigint NOT NULL IDENTITY,
+          [VoteId] bigint NOT NULL,
+          [ResolutionOptionId] bigint NOT NULL,
+          [SelectedWeight] decimal(20,4) NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_VoteSelections] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_VoteSelections_ResolutionOptions_ResolutionOptionId] FOREIGN KEY ([ResolutionOptionId]) REFERENCES [ResolutionOptions] ([Id]),
+          CONSTRAINT [FK_VoteSelections_Votes_VoteId] FOREIGN KEY ([VoteId]) REFERENCES [Votes] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [CheckIns] (
+          [Id] bigint NOT NULL IDENTITY,
+          [MeetingId] bigint NOT NULL,
+          [SnapshotId] bigint NOT NULL,
+          [TicketId] bigint NOT NULL,
+          [CheckinTimeUtc] datetime2 NOT NULL,
+          [CheckinMethod] nvarchar(max) NOT NULL,
+          [ScannerUserId] bigint NULL,
+          [ScannerDeviceId] nvarchar(max) NULL,
+          [ClientIpHash] nvarchar(max) NULL,
+          [UserAgentHash] nvarchar(max) NULL,
+          [IdempotencyKey] nvarchar(max) NULL,
+          [ResultCode] nvarchar(max) NOT NULL,
+          [CreatedAtUtc] datetime2 NOT NULL,
+          [CreatedByUserId] bigint NULL,
+          [UpdatedAtUtc] datetime2 NULL,
+          [UpdatedByUserId] bigint NULL,
+          [RowVersion] rowversion NOT NULL,
+          CONSTRAINT [PK_CheckIns] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_CheckIns_Meetings_MeetingId] FOREIGN KEY ([MeetingId]) REFERENCES [Meetings] ([Id]),
+          CONSTRAINT [FK_CheckIns_ShareholderSnapshots_SnapshotId] FOREIGN KEY ([SnapshotId]) REFERENCES [ShareholderSnapshots] ([Id]),
+          CONSTRAINT [FK_CheckIns_Tickets_TicketId] FOREIGN KEY ([TicketId]) REFERENCES [Tickets] ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AuditLogs_CorrelationId] ON [AuditLogs] ([CorrelationId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AuditLogs_EntityType_EntityId_CreatedAtUtc] ON [AuditLogs] ([EntityType], [EntityId], [CreatedAtUtc]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AuditLogs_MeetingId_CreatedAtUtc] ON [AuditLogs] ([MeetingId], [CreatedAtUtc]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_CheckIns_MeetingId_SnapshotId] ON [CheckIns] ([MeetingId], [SnapshotId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_CheckIns_MeetingId_TicketId] ON [CheckIns] ([MeetingId], [TicketId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_CheckIns_SnapshotId] ON [CheckIns] ([SnapshotId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_CheckIns_TicketId] ON [CheckIns] ([TicketId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_ImportBatches_MeetingId] ON [ImportBatches] ([MeetingId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_ImportBatchRows_ImportBatchId] ON [ImportBatchRows] ([ImportBatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Meetings_Code] ON [Meetings] ([Code]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_NotificationLogs_MeetingId_Channel_Status] ON [NotificationLogs] ([MeetingId], [Channel], [Status]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_QuorumSnapshots_MeetingId_CapturedAtUtc] ON [QuorumSnapshots] ([MeetingId], [CapturedAtUtc]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_ResolutionOptions_ResolutionId_Code] ON [ResolutionOptions] ([ResolutionId], [Code]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Resolutions_MeetingId_Code] ON [Resolutions] ([MeetingId], [Code]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_ShareholderSnapshots_ImportBatchId] ON [ShareholderSnapshots] ([ImportBatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_ShareholderSnapshots_MeetingId_ShareholderCode] ON [ShareholderSnapshots] ([MeetingId], [ShareholderCode]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_ShareholderSnapshots_MeetingId_VotingEligible] ON [ShareholderSnapshots] ([MeetingId], [VotingEligible]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Tickets_MeetingId_SnapshotId] ON [Tickets] ([MeetingId], [SnapshotId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Tickets_MeetingId_SnapshotId_Status] ON [Tickets] ([MeetingId], [SnapshotId], [Status]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Tickets_Sid] ON [Tickets] ([Sid]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Tickets_SnapshotId] ON [Tickets] ([SnapshotId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Tickets_TokenHash] ON [Tickets] ([TokenHash]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Users_Username] ON [Users] ([Username]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_VoteAggregates_ResolutionId_ResolutionOptionId] ON [VoteAggregates] ([ResolutionId], [ResolutionOptionId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Votes_MeetingId_SnapshotId] ON [Votes] ([MeetingId], [SnapshotId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Votes_ResolutionId_SnapshotId_VoteRound] ON [Votes] ([ResolutionId], [SnapshotId], [VoteRound]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_VoteSelections_ResolutionOptionId] ON [VoteSelections] ([ResolutionOptionId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_VoteSelections_VoteId_ResolutionOptionId] ON [VoteSelections] ([VoteId], [ResolutionOptionId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20260403083902_InitialAgmCore_FromDmCodong', N'10.0.0');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @result int;
+      EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+      SELECT @result
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@seed_Username='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[CreatedAtUtc], [u].[CreatedByUserId], [u].[DisplayName], [u].[Email], [u].[IsActive], [u].[LastLoginAtUtc], [u].[PasswordHash], [u].[Role], [u].[RowVersion], [u].[UpdatedAtUtc], [u].[UpdatedByUserId], [u].[Username]
+      FROM [Users] AS [u]
+      WHERE [u].[Username] = @seed_Username
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int64), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = Boolean), @p5='?' (DbType = DateTime2), @p6='?' (Size = 4000), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime2), @p9='?' (DbType = Int64), @p10='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Users] ([CreatedAtUtc], [CreatedByUserId], [DisplayName], [Email], [IsActive], [LastLoginAtUtc], [PasswordHash], [Role], [UpdatedAtUtc], [UpdatedByUserId], [Username])
+      OUTPUT INSERTED.[Id], INSERTED.[RowVersion]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
+info: ShareholderVoting.Api.Data.SeedDataHostedService[0]
+      Seeded default admin user admin
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5238
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\LONG\Project\WEB_CD_ERP_VOTE\backend\ShareholderVoting.Api

@@ -8,7 +8,8 @@ namespace ShareholderVoting.Api.Services;
 
 public sealed class MeetingService(
     VotingDbContext dbContext,
-    AuditService auditService)
+    AuditService auditService,
+    WorkflowPolicyService workflowPolicyService)
 {
     public async Task<MeetingResponse> CreateAsync(CreateMeetingRequest request, RequestMetadata metadata, CancellationToken cancellationToken)
     {
@@ -61,10 +62,7 @@ public sealed class MeetingService(
         var meeting = await dbContext.Meetings.SingleOrDefaultAsync(x => x.Id == meetingId, cancellationToken)
             ?? throw new AppException("MEETING_NOT_FOUND", "Meeting not found.", StatusCodes.Status404NotFound);
 
-        if (!IsTransitionAllowed(meeting.Status, request.Status))
-        {
-            throw new AppException("MEETING_INVALID_STATE_TRANSITION", $"Cannot move meeting from {meeting.Status} to {request.Status}.", StatusCodes.Status409Conflict);
-        }
+        workflowPolicyService.EnsureMeetingTransitionAllowed(meeting.Status, request.Status);
 
         var oldStatus = meeting.Status;
         meeting.Status = request.Status;
@@ -95,21 +93,6 @@ public sealed class MeetingService(
 
         return ToResponse(meeting);
     }
-
-    public static bool IsTransitionAllowed(MeetingStatus current, MeetingStatus next)
-    {
-        if (current == next) return true;
-        return current switch
-        {
-            MeetingStatus.Draft => next == MeetingStatus.SnapshotFrozen || next == MeetingStatus.Cancelled,
-            MeetingStatus.SnapshotFrozen => next == MeetingStatus.CheckinOpen || next == MeetingStatus.Cancelled,
-            MeetingStatus.CheckinOpen => next == MeetingStatus.CheckinClosed || next == MeetingStatus.VotingInProgress || next == MeetingStatus.Cancelled,
-            MeetingStatus.CheckinClosed => next == MeetingStatus.VotingInProgress || next == MeetingStatus.Cancelled,
-            MeetingStatus.VotingInProgress => next == MeetingStatus.Completed || next == MeetingStatus.Cancelled,
-            _ => false
-        };
-    }
-
     private static MeetingResponse ToResponse(Meeting meeting)
     {
         return new MeetingResponse(

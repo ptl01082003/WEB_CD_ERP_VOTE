@@ -12,7 +12,9 @@ public sealed class TicketService(
     VotingDbContext dbContext,
     TicketTokenService ticketTokenService,
     AuditService auditService,
-    IOptions<PlatformOptions> platformOptions)
+    IOptions<PlatformOptions> platformOptions,
+    WorkflowPolicyService workflowPolicyService,
+    ProxyAuthorizationService proxyAuthorizationService)
 {
     public async Task<GenerateTicketsResponse> GenerateAsync(long meetingId, GenerateTicketsRequest request, RequestMetadata metadata, CancellationToken cancellationToken)
     {
@@ -57,6 +59,7 @@ public sealed class TicketService(
                 MeetingId = meetingId,
                 SnapshotId = snapshot.Id,
                 Sid = $"SID-{meeting.Code}-{snapshot.ShareholderCode}-{Guid.NewGuid():N}",
+                TokenHash = $"PENDING-{Guid.NewGuid():N}",
                 ExpiresAtUtc = expireAt,
                 TokenType = TicketTokenType.CheckinPortal,
                 Status = TicketStatus.New,
@@ -120,6 +123,7 @@ public sealed class TicketService(
         var ticket = await dbContext.Tickets.SingleOrDefaultAsync(x => x.Id == ticketId, cancellationToken)
             ?? throw new AppException("TICKET_NOT_FOUND", "Ticket not found.", StatusCodes.Status404NotFound);
 
+        workflowPolicyService.EnsureTicketTransitionAllowed(ticket.Status, TicketStatus.Revoked);
         ticket.Status = TicketStatus.Revoked;
         ticket.RevokedAtUtc = DateTime.UtcNow;
         ticket.RevokedBy = metadata.UserId;
@@ -172,6 +176,7 @@ public sealed class TicketService(
         {
             if (ticket.Status != TicketStatus.Expired)
             {
+                workflowPolicyService.EnsureTicketTransitionAllowed(ticket.Status, TicketStatus.Expired);
                 ticket.Status = TicketStatus.Expired;
                 ticket.UpdatedAtUtc = DateTime.UtcNow;
                 await dbContext.SaveChangesAsync(cancellationToken);
@@ -188,6 +193,13 @@ public sealed class TicketService(
         var openResolutionCount = await dbContext.Resolutions.CountAsync(
             x => x.MeetingId == ticket.MeetingId && x.Status == ResolutionStatus.Open,
             cancellationToken);
+        var proxy = await proxyAuthorizationService.GetActiveUsageAsync(ticket.MeetingId, ticket.Snapshot!.Id, cancellationToken);
+
+        var canVote = ticket.Status is TicketStatus.ApprovedForVote or TicketStatus.Voted;
+        if (proxy?.Scope == ProxyScope.AttendanceOnly)
+        {
+            canVote = false;
+        }
 
         return new PortalAccessResponse(
             new PortalMeetingDto(
@@ -200,7 +212,7 @@ public sealed class TicketService(
                 ticket.Id,
                 ticket.Status,
                 ticket.CheckinAtUtc.HasValue,
-                ticket.Status is TicketStatus.ApprovedForVote or TicketStatus.Voted,
+                canVote,
                 ticket.ExpiresAtUtc,
                 ticket.CheckinAtUtc),
             new PortalShareholderDto(
@@ -209,7 +221,8 @@ public sealed class TicketService(
                 ticket.Snapshot.ShareholderName,
                 ticket.Snapshot.ShareQuantity,
                 ticket.Snapshot.VotingWeight),
-            openResolutionCount);
+            openResolutionCount,
+            proxy);
     }
 
     public async Task<Ticket> ResolveActiveTicketForCheckinAsync(string rawToken, RequestMetadata metadata, CancellationToken cancellationToken)
@@ -242,6 +255,7 @@ public sealed class TicketService(
         {
             if (ticket.Status != TicketStatus.Expired)
             {
+                workflowPolicyService.EnsureTicketTransitionAllowed(ticket.Status, TicketStatus.Expired);
                 ticket.Status = TicketStatus.Expired;
                 ticket.UpdatedAtUtc = DateTime.UtcNow;
                 await dbContext.SaveChangesAsync(cancellationToken);
@@ -255,6 +269,23 @@ public sealed class TicketService(
         ticket.LastAccessUserAgentHash = metadata.UserAgentHash;
 
         await dbContext.SaveChangesAsync(cancellationToken);
+
+        return ticket;
+    }
+
+    public async Task<Ticket> ResolveActiveTicketForVoteAsync(string rawToken, RequestMetadata metadata, CancellationToken cancellationToken)
+    {
+        var ticket = await ResolveActiveTicketForCheckinAsync(rawToken, metadata, cancellationToken);
+
+        if (ticket.Status is not TicketStatus.ApprovedForVote and not TicketStatus.Voted)
+        {
+            throw new AppException("TICKET_NOT_READY_FOR_VOTE", "Ticket is not approved for voting.", StatusCodes.Status409Conflict);
+        }
+
+        if (!ticket.CheckinAtUtc.HasValue)
+        {
+            throw new AppException("CHECKIN_REQUIRED", "Shareholder must check in before voting.", StatusCodes.Status409Conflict);
+        }
 
         return ticket;
     }
