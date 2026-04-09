@@ -14,7 +14,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShareholderVoting.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ffba5eee334222c7c66ee71ab227bea68f176ef")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
 [assembly: System.Reflection.AssemblyProductAttribute("ShareholderVoting.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShareholderVoting.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

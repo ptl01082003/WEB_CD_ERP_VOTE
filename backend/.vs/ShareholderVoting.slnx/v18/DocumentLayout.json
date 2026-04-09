@@ -3,27 +3,109 @@
   "WorkspaceRootPath": "D:\\WEB_CD_ERP_VOTE\\backend\\",
   "Documents": [
     {
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+=======
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\iadminuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\iadminuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
     },
     {
       "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\common\\securityhelpers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\common\\securityhelpers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\dotnet\\sdk\\10.0.201\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.Sdk.DefaultItems.Shared.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+=======
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\services\\votingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\services\\votingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\services\\databasebootstrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\services\\databasebootstrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\models\\domainmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\models\\domainmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\models\\appoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\models\\appoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\models\\adminuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\models\\adminuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\inmemorysnapshotrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\inmemorysnapshotrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\seeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\seeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\sqlvotingworkflowrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\sqlvotingworkflowrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
     },
     {
       "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+<<<<<<< HEAD
       "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\contracts\\dashboarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\contracts\\dashboarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+=======
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\sqlsnapshotrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\sqlsnapshotrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\sqlrepositoryguide.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\sqlrepositoryguide.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\sqladminuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\sqladminuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\isnapshotrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\isnapshotrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\contracts\\dashboarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\contracts\\dashboarddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\contracts\\votecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\contracts\\votecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Administrator\\AppData\\Local\\Temp\\.vsdbgsrc\\81ce1241cf364f7829ce3c506ca3331c12b1e9d0f9951f06c350009bef1200d7\\PublicTopLevelProgram.Generated.g.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|d:\\web_cd_erp_vote\\backend\\shareholdervoting.api\\hubs\\dashboardhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E23A5F0-A6A0-C9BE-3B8D-29EE832F6168}|ShareholderVoting.Api\\ShareholderVoting.Api.csproj|solutionrelative:shareholdervoting.api\\hubs\\dashboardhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
     }
   ],
   "DocumentGroupContainers": [
@@ -33,7 +115,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
+<<<<<<< HEAD
           "SelectedChildIndex": 6,
+=======
+          "SelectedChildIndex": 9,
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
           "Children": [
             {
               "$type": "Bookmark",
@@ -57,6 +143,201 @@
             },
             {
               "$type": "Document",
+<<<<<<< HEAD
+=======
+              "DocumentIndex": 10,
+              "Title": "SqlVotingWorkflowRepository.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlVotingWorkflowRepository.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\SqlVotingWorkflowRepository.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlVotingWorkflowRepository.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\SqlVotingWorkflowRepository.cs",
+              "ViewState": "AgIAAPsAAAAAAAAAAAAjwAkBAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T10:39:00.164Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SqlAdminUserRepository.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlAdminUserRepository.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\SqlAdminUserRepository.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlAdminUserRepository.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\SqlAdminUserRepository.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA1wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T09:49:27.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SqlSnapshotRepository.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlSnapshotRepository.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\SqlSnapshotRepository.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlSnapshotRepository.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\SqlSnapshotRepository.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAwwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T09:23:36.791Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AppOptions.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Models\\AppOptions.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Models\\AppOptions.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Models\\AppOptions.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Models\\AppOptions.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA4wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T09:49:24.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IAdminUserRepository.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\IAdminUserRepository.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\IAdminUserRepository.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\IAdminUserRepository.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\IAdminUserRepository.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAgwAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T09:22:46.398Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AdminUser.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Models\\AdminUser.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Models\\AdminUser.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Models\\AdminUser.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Models\\AdminUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T09:22:42.512Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DatabaseBootstrapper.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Services\\DatabaseBootstrapper.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Services\\DatabaseBootstrapper.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Services\\DatabaseBootstrapper.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Services\\DatabaseBootstrapper.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T09:18:44.68Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\appsettings.json",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\appsettings.json",
+              "RelativeToolTip": "ShareholderVoting.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-02T08:49:29.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "PublicTopLevelProgram.Generated.g.cs",
+              "DocumentMoniker": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\.vsdbgsrc\\81ce1241cf364f7829ce3c506ca3331c12b1e9d0f9951f06c350009bef1200d7\\PublicTopLevelProgram.Generated.g.cs",
+              "ToolTip": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\.vsdbgsrc\\81ce1241cf364f7829ce3c506ca3331c12b1e9d0f9951f06c350009bef1200d7\\PublicTopLevelProgram.Generated.g.cs [Read Only]",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:46:23.429Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Properties\\launchSettings.json",
+              "RelativeToolTip": "ShareholderVoting.Api\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-02T08:25:38.445Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "InMemorySnapshotRepository.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\InMemorySnapshotRepository.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\InMemorySnapshotRepository.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\InMemorySnapshotRepository.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\InMemorySnapshotRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:25:30.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ISnapshotRepository.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\ISnapshotRepository.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\ISnapshotRepository.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\ISnapshotRepository.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\ISnapshotRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:25:27.486Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SeedData.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SeedData.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\SeedData.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SeedData.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\SeedData.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:25:13.19Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SqlRepositoryGuide.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlRepositoryGuide.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\SqlRepositoryGuide.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\SqlRepositoryGuide.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\SqlRepositoryGuide.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:25:04.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Program.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Program.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Program.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Program.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAjwJoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:03:00.298Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
               "DocumentIndex": 1,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\appsettings.Development.json",
@@ -65,6 +346,7 @@
               "RelativeToolTip": "ShareholderVoting.Api\\appsettings.Development.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+<<<<<<< HEAD
               "WhenOpened": "2026-04-03T08:22:20Z",
               "EditorCaption": ""
             },
@@ -92,11 +374,15 @@
               "ViewState": "AgIAAAkAAAAAAAAAAAAgwBwAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-03T08:13:26.455Z",
+=======
+              "WhenOpened": "2026-04-02T08:02:57.205Z",
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+<<<<<<< HEAD
               "Title": "Microsoft.NET.Sdk.DefaultItems.Shared.targets",
               "DocumentMoniker": "C:\\Program Files\\dotnet\\sdk\\10.0.201\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.Sdk.DefaultItems.Shared.targets",
               "ToolTip": "C:\\Program Files\\dotnet\\sdk\\10.0.201\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.Sdk.DefaultItems.Shared.targets",
@@ -116,19 +402,90 @@
               "ViewState": "AgIAAB4AAAAAAAAAAAAgwCAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-03T07:10:02.185Z",
+=======
+              "Title": "VotingService.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Services\\VotingService.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Services\\VotingService.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Services\\VotingService.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Services\\VotingService.cs",
+              "ViewState": "AgIAACEBAAAAAAAAAAAiwNYAAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:02:55.713Z",
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
+<<<<<<< HEAD
+=======
+              "Title": "DomainModels.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Models\\DomainModels.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Models\\DomainModels.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Models\\DomainModels.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Models\\DomainModels.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:02:53.051Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DashboardHub.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Hubs\\DashboardHub.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Hubs\\DashboardHub.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Hubs\\DashboardHub.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Hubs\\DashboardHub.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:02:50.842Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "VoteCommand.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Contracts\\VoteCommand.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Contracts\\VoteCommand.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Contracts\\VoteCommand.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Contracts\\VoteCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:02:46.311Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
               "Title": "DashboardDto.cs",
               "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Contracts\\DashboardDto.cs",
               "RelativeDocumentMoniker": "ShareholderVoting.Api\\Contracts\\DashboardDto.cs",
               "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Contracts\\DashboardDto.cs",
               "RelativeToolTip": "ShareholderVoting.Api\\Contracts\\DashboardDto.cs",
+<<<<<<< HEAD
               "ViewState": "AgIAAFUAAAAAAAAAAAAgwGkAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-03T07:10:00.28Z"
+=======
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:02:43.704Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Seeder.cs",
+              "DocumentMoniker": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\Seeder.cs",
+              "RelativeDocumentMoniker": "ShareholderVoting.Api\\Data\\Seeder.cs",
+              "ToolTip": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\Data\\Seeder.cs",
+              "RelativeToolTip": "ShareholderVoting.Api\\Data\\Seeder.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T08:02:39.162Z",
+              "EditorCaption": ""
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
             }
           ]
         },

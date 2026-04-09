@@ -1,6 +1,10 @@
 {
   "version": 2,
+<<<<<<< HEAD
   "dgSpecHash": "4sTt4mMz1g8=",
+=======
+  "dgSpecHash": "gPuRKCuANRw=",
+>>>>>>> f1fa8b683da3614dd98f80693b7e9f0322369df2
   "success": true,
   "projectFilePath": "D:\\WEB_CD_ERP_VOTE\\backend\\ShareholderVoting.Api\\ShareholderVoting.Api.csproj",
   "expectedPackageFiles": [
